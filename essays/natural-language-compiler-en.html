@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>The Age of the Natural Language Compiler | JC Nam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Just as we built C with C, we now build AI with AI. LLMs as natural language compilers, viewed through the history of programming abstraction.">
+    <meta name="author" content="Jaechang Nam">
+    <link rel="alternate" hreflang="ko" href="natural-language-compiler.html">
+    <link rel="canonical" href="https://isel.handong.edu/essays/natural-language-compiler-en.html">
+    <link rel="stylesheet" href="essay.css">
+</head>
+
+<body>
+    <div id="header-wrap">
+        <header>
+            <a class="logo" href="../index.html">JC Nam</a>
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#essays">Essays</a>
+                <a href="natural-language-compiler.html">한국어</a>
+            </nav>
+        </header>
+    </div>
+
+    <article>
+        <h1>The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI</h1>
+        <div class="meta">November 27, 2026 · Jaechang Nam</div>
+        <div class="lang"><a href="natural-language-compiler.html">한국어</a> | <strong>English</strong></div>
+
+        <h2>Introduction: The Day a Compiler Compiled Itself</h2>
+        <p>"The C compiler is written in C."<sup><a href="#ref-1">[1]</a></sup> On first hearing, this sounds like a chicken-and-egg problem. If there is no C compiler yet, how do you run a compiler written in C?</p>
+        <p>The secret is bootstrapping. First, you build a small, crude compiler in assembly or some other language. You use it to compile a better compiler written in C. From then on, the compiler rebuilds itself and keeps improving. GCC reached self-hosting this way, and so did the Rust compiler, which was originally written in OCaml<sup><a href="#ref-2">[2]</a></sup>.</p>
+        <p>A similar scene is now unfolding in AI. Researchers use AI coding tools to write training pipelines, evaluation code, and infrastructure. A considerable share of the code that builds the next generation of models is written by the previous generation. This essay is an attempt to place that scene on the long history of programming abstraction.</p>
+
+        <h2>The Ladder of Abstraction: One Rung at a Time</h2>
+        <p>The history of programming is a move from an era in which people adapted to machines to an era in which machines adapt to people. Each time we climbed a rung of the ladder, a new translator appeared, and the layer beneath it faded from view.</p>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Period</th><th>What programmers write</th><th>Translator</th><th>What gets hidden</th></tr>
+                <tr><td>1940s</td><td>Machine code (0s and 1s, switches, punched cards)</td><td>None</td><td>Nothing</td></tr>
+                <tr><td>Early 1950s</td><td>Assembly (symbols such as MOV and ADD)</td><td>Assembler</td><td>Opcode numbers, memory address calculation</td></tr>
+                <tr><td>1957–</td><td>FORTRAN, later C (around 1972)</td><td>Compiler</td><td>Register allocation, instruction selection</td></tr>
+                <tr><td>1990s–</td><td>Java, Python, JavaScript</td><td>Compiler + runtime/virtual machine</td><td>Memory management, platform differences</td></tr>
+                <tr><td>2020s–</td><td>Natural language</td><td>LLM</td><td>Syntax, API usage, implementation details</td></tr>
+            </table>
+        </div>
+        <p>There was resistance every time. A well-known anecdote has John von Neumann disapproving of the assembler as a waste of valuable machine time on clerical work<sup><a href="#ref-3">[3]</a></sup>. John Backus, who led the FORTRAN team, was obsessed with making the generated code as fast as hand-written assembly, because he believed that was the only way programmers would accept it<sup><a href="#ref-4">[4]</a></sup>.</p>
+        <p>The outcome was always the same. Once the translator became good enough, most people stopped looking at the layer below. Assembly did not disappear; it retreated into specialized areas such as operating system kernels, embedded systems, and performance tuning.</p>
+
+        <h2>Is an LLM a Natural Language Compiler?</h2>
+        <p>The essence of a compiler is translating high-level intent into a low-level, executable representation. Seen that way, an LLM is a translator sitting on a new rung of the ladder.</p>
+        <p>Write "Sort the user list by sign-up date and export it to CSV," and out comes Python code. The input is natural language; the output is code. That code then passes through an existing interpreter or compiler to become machine code. Rather than tearing down the ladder, we have added one more floor on top of it.</p>
+        <p>The definition fits, too. A compiler is a program that translates a program written in one language into another language, and the target need not be machine code. TypeScript compiles to JavaScript, and Cfront, the early C++ compiler, turned C++ into C code<sup><a href="#ref-7">[7]</a></sup>. So an LLM that turns a prompt into Python is a compiler as well. The question to ask is not "Is an LLM a compiler?" but "How good a compiler is it?"</p>
+        <p>This intuition is not new. In early 2023, Andrej Karpathy wrote that "the hottest new programming language is English"<sup><a href="#ref-5">[5]</a></sup>, and in 2025 he popularized the term "vibe coding" for building software mostly through conversation, barely reading the code<sup><a href="#ref-6">[6]</a></sup>.</p>
+        <p>History shows one more pattern. Every time the ladder rose by a rung, the number of people who could program grew dramatically. Just as spreadsheet formulas turned accountants into programmers, natural language interfaces let people who cannot read code build software.</p>
+
+        <h2>How the Natural Language Compiler Will Evolve</h2>
+        <p>There are still gaps to close before today's LLMs can simply be called compilers. But these gaps are less limits that break the analogy than challenges the natural language compiler will work through as it matures.</p>
+        <p><strong>Reliability over determinism.</strong> Determinism, the same source always yielding the same binary, is a great strength of compilers. But determinism means reproducibility, not correctness. In 2011, the random testing tool Csmith found hundreds of previously unknown bugs in GCC and LLVM<sup><a href="#ref-8">[8]</a></sup>. What ultimately matters is how far we can trust the result. If AI mistakes ever become rarer than compiler bugs, non-determinism will no longer be a decisive weakness.</p>
+        <p><strong>Generate probabilistically, verify rigorously.</strong> Trust need not rest on determinism at all. In CompCert<sup><a href="#ref-9">[9]</a></sup>, a C compiler whose correctness has been mathematically proven, even Csmith could not find errors in the verified core<sup><a href="#ref-8">[8]</a></sup>. If AI delivers, along with its code, machine-checkable evidence such as tests, types, and formal proofs, the result can be rigorous even when the generation process is probabilistic. AI writing mathematical proofs in proof languages such as Lean<sup><a href="#ref-10">[10]</a></sup> is a preview of this.</p>
+        <p><strong>When in doubt, ask.</strong> Natural language is ambiguous. "Sort it" does not say whether to sort in ascending order or how to break ties. Yet a programming language is, in fact, also "a predefined list of questions." It extracts every answer, such as what the type is and whether null is allowed, before the code is written, and it raises an error when one is missing. A mature AI asks the same questions only when needed and in a way that fits the situation. It achieves the same rigor at a much lower burden.</p>
+        <p><strong>The conversation becomes the source.</strong> Today we store and review the generated code, not the prompt. But once asking back becomes the norm, the prompt combined with the record of questions and answers can serve as the real source code. Because it preserves both what was decided and why, it is an even richer source than today's code.</p>
+        <p><strong>What remains is insight and responsibility.</strong> Still, not every gap will vanish. An assumption that neither the human nor the AI recognizes as ambiguous never even becomes a question. This is where the roles divide. AI is good at surfacing hidden assumptions by producing a flood of example inputs and test cases. Deciding which of those assumptions truly matter falls to human insight, grounded in context, experience, and values. Questions like "For whom, and for what, does this system exist?" belong to insight, not technique.</p>
+        <p>In the end, the more rigorous AI becomes, the more the source of errors shifts from the translator to the specification. Bugs do not disappear; they move to the point where people decide what they want.</p>
+
+        <h2>Will Code, and Agents, Disappear?</h2>
+        <p>Once AI makes fewer mistakes than people, a path opens straight from natural language to execution. At that point, the two intermediate stages, intermediate code and agents, are likely to recede into different roles than they play today.</p>
+        <p><strong>Compilers and interpreters.</strong> A compiler leaves behind a translated artifact that can be run many times. An interpreter executes as it translates. An AI that hears a request and acts on it immediately is closer to a natural language interpreter than to a compiler. The two modes will coexist. For one-off tasks, the AI acts directly; for work repeated millions of times, it is cheaper and faster to translate once and keep the result.</p>
+        <p><strong>Must humans read the intermediate code?</strong> Today, almost no developer reads the assembly a compiler produces, because we trust it enough not to. Once AI's error rate falls below that of humans, generated code will go the same way. When we really need to look inside, the AI can unpack the executable artifact back into a human-readable form, much as we reverse-engineer binaries today. Code becomes not a document for people to read but a cache of stored decisions.</p>
+        <p><strong>Verification moves from reading to evidence.</strong> Verification does not disappear just because people stop reading. Its locus simply shifts from human eyes to evidence that machines can check. Tests, formal proofs, and execution logs take on that role. In fields where accountability for accidents must be established, such as aviation, medicine, and finance, records that humans can audit will still be required.</p>
+        <p><strong>Are agents just auxiliary software?</strong> Today's AI agents contain many devices that compensate for the model's shortcomings: workflows that break tasks into small pieces, retry logic for when something fails, and prompt chains that keep the model from losing its way. As models improve, these aids are likely to be absorbed into the model itself and disappear.</p>
+        <p>Some things, however, will not disappear. No matter how smart an AI is, it needs hands to affect the world, and it needs boundaries of permission and safety that determine which systems it can access. Just as operating systems did not vanish no matter how smart programs became, agents will change character: from "devices that supplement intelligence" to "channels for action and the boundaries around it."</p>
+
+        <h2>Building AI with AI: Bootstrapping, Again</h2>
+        <p>This is where the bootstrapping analogy fits most precisely. Humans built the first compiler, but compilers built the compilers that followed. AI has entered the same trajectory.</p>
+        <p>Today's models take part in many stages of building the next model. They write training and evaluation code, generate synthetic data, and grade other models' outputs. In distillation, a large model becomes the teacher of a smaller one. Humans still set the direction, but the reach of human hands shrinks with each generation.</p>
+        <p>The classic that comes to mind here is Ken Thompson's 1984 Turing Award lecture, "Reflections on Trusting Trust"<sup><a href="#ref-1">[1]</a></sup>. Plant a backdoor in a compiler, and make the compiler replicate that backdoor whenever it compiles itself. Then no amount of reading the source code will reveal a trace. The lesson: a tool that builds itself cannot be trusted by looking at its source alone.</p>
+        <p>Applied to AI, the question becomes sharper. The more deeply a model participates in building the next model, the fewer points remain where humans can verify the process. Unintended biases or errors can be quietly amplified across generations. Just as the compiler world developed verification techniques such as David Wheeler's diverse double-compiling (DDC)<sup><a href="#ref-11">[11]</a></sup>, AI needs interpretability research and independent evaluation systems.</p>
+
+        <h2>Where Do Programmers Go?</h2>
+        <p>Assembly programmers did not disappear. Most of them became high-level language programmers. This time, too, the center of gravity is more likely to shift than the profession is to vanish.</p>
+        <ul>
+            <li><strong>Specification</strong>: the ability to express what to build without ambiguity. A good prompt is ultimately a good specification, and the ability to write precisely in natural language becomes programming ability itself.</li>
+            <li><strong>Verification</strong>: the ability to judge whether the generated result is correct. Test design, code review, and a feel for edge cases become even more important.</li>
+            <li><strong>Design</strong>: deciding the boundaries and structure of a system. A line of code has become cheap, but the cost of a wrong structure has not changed.</li>
+        </ul>
+        <p>There is a paradox, too. The higher the abstraction rises, the scarcer, and therefore more valuable, the people who understand the layers below become. Even now, people who can dig into compiler bugs or performance problems are rare and well regarded. People who can read why generated code behaves the way it does will follow the same path.</p>
+
+        <h2>Closing</h2>
+        <p>The analogy of the LLM as a natural language compiler points in the right direction, but its details are still unfinished. Only when the three gaps of determinism, specification, and verification are closed will the prompt become true source code.</p>
+        <p>And the bootstrapping of AI building AI has already begun. When compilers reached self-hosting, we gained more powerful tools, but we also gained Thompson's question: what should we trust, and how far? As we climb one more rung of the ladder, that question has returned far heavier than it was some forty years ago.</p>
+
+        <hr>
+        <p class="afterword">This essay, too, was written in natural language. I shared ideas I had long held with Claude to obtain a draft, and after several rounds of discussion and review, it was completed as the fourth draft. The thinking and judgment are mine; the polishing of sentences was done together. (This English version is a translation of the original Korean essay.)</p>
+
+        <h2>References</h2>
+        <ol class="refs">
+            <li id="ref-1">Ken Thompson, <a href="https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf" target="_blank">"Reflections on Trusting Trust"</a>, Communications of the ACM 27(8), 1984. Turing Award lecture.</li>
+            <li id="ref-2">Graydon Hoare, <a href="https://mail.mozilla.org/pipermail/rust-dev/2011-April/000330.html" target="_blank">rust-dev mailing list, announcement of rustc self-hosting</a>, April 2011.</li>
+            <li id="ref-3">Von Neumann anecdote as told by John A. N. Lee, <a href="https://www.cs.umd.edu/class/fall2023/cmsc430/Intro.html" target="_blank">quoted in University of Maryland CMSC 430 lecture notes</a>. Secondary source.</li>
+            <li id="ref-4">John Backus, <a href="https://www.softwarepreservation.org/projects/FORTRAN/paper/p25-backus.pdf" target="_blank">"The History of FORTRAN I, II, and III"</a>, History of Programming Languages, ACM, 1978/1981.</li>
+            <li id="ref-5">Andrej Karpathy, <a href="https://x.com/karpathy/status/1617979122625712128" target="_blank">post on X</a>, January 24, 2023.</li>
+            <li id="ref-6">Andrej Karpathy, <a href="https://x.com/karpathy/status/1886192184808149383" target="_blank">post on X ("vibe coding")</a>, February 2, 2025.</li>
+            <li id="ref-7">Bjarne Stroustrup, <a href="https://www.softwarepreservation.org/projects/c_plus_plus" target="_blank">Cfront source and materials, C++ Historical Sources Archive</a>, Computer History Museum Software Preservation Group.</li>
+            <li id="ref-8">Xuejun Yang, Yang Chen, Eric Eide, John Regehr, <a href="https://www-old.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf" target="_blank">"Finding and Understanding Bugs in C Compilers"</a>, PLDI 2011. [<a href="https://www.doi.org/10.1145/1993316.1993532" target="_blank">DOI</a>]</li>
+            <li id="ref-9">Xavier Leroy, <a href="https://xavierleroy.org/publi/compcert-CACM.pdf" target="_blank">"Formal Verification of a Realistic Compiler"</a>, Communications of the ACM 52(7), 2009.</li>
+            <li id="ref-10">Thomas Hubert et al., <a href="https://doi.org/10.1038/s41586-025-09833-y" target="_blank">"Olympiad-level formal mathematical reasoning with reinforcement learning"</a>, Nature, 2025. (AlphaProof)</li>
+            <li id="ref-11">David A. Wheeler, <a href="https://arxiv.org/abs/1004.5534" target="_blank">"Fully Countering Trusting Trust through Diverse Double-Compiling"</a>, PhD dissertation, George Mason University, 2009.</li>
+        </ol>
+
+        <div class="back"><a href="../index.html#essays">← Back to home</a></div>
+    </article>
+</body>
+
+</html>

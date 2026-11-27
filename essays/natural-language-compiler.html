@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <title>자연어 컴파일러의 시대 | JC Nam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="C로 C를 만들던 것처럼, AI로 AI를 만든다. 프로그래밍 추상화의 역사 위에서 본 자연어 컴파일러로서의 LLM.">
+    <meta name="author" content="Jaechang Nam">
+    <link rel="alternate" hreflang="en" href="natural-language-compiler-en.html">
+    <link rel="canonical" href="https://isel.handong.edu/essays/natural-language-compiler.html">
+    <link rel="stylesheet" href="essay.css">
+</head>
+
+<body>
+    <div id="header-wrap">
+        <header>
+            <a class="logo" href="../index.html">JC Nam</a>
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#essays">Essays</a>
+                <a href="natural-language-compiler-en.html">English</a>
+            </nav>
+        </header>
+    </div>
+
+    <article>
+        <h1>자연어 컴파일러의 시대: C로 C를 만들던 것처럼, AI로 AI를 만든다</h1>
+        <div class="meta">2026년 11월 27일 · Jaechang Nam</div>
+        <div class="lang"><strong>한국어</strong> | <a href="natural-language-compiler-en.html">English</a></div>
+
+        <h2>들어가며: 컴파일러가 자기 자신을 컴파일하던 날</h2>
+        <p>"C 컴파일러는 C로 작성된다"<sup><a href="#ref-1">[1]</a></sup>는 말은 처음 들으면 닭과 달걀 문제처럼 들린다. C 컴파일러가 없는데 어떻게 C로 쓴 컴파일러를 돌린단 말인가.</p>
+        <p>비밀은 부트스트래핑(bootstrapping)이다. 먼저 어셈블리나 다른 언어로 작고 투박한 컴파일러를 만든다. 그 컴파일러로 C로 쓴 더 나은 컴파일러를 컴파일한다. 그다음부터는 컴파일러가 스스로를 다시 빌드하며 발전해 나간다. GCC도, 처음엔 OCaml로 쓰였던 Rust 컴파일러<sup><a href="#ref-2">[2]</a></sup>도 이렇게 자기 호스팅(self-hosting)에 도달했다.</p>
+        <p>지금 AI 분야에서 비슷한 장면이 펼쳐지고 있다. 연구자들은 AI 코딩 도구로 학습 파이프라인, 평가 코드, 인프라를 작성한다. 다음 세대 모델을 만드는 코드의 적지 않은 부분을 이전 세대 모델이 쓴다. 이 글은 그 장면을 프로그래밍 추상화의 긴 역사 위에 놓아 보려는 시도다.</p>
+
+        <h2>추상화의 사다리: 한 칸씩 위로</h2>
+        <p>프로그래밍의 역사는 사람이 기계에 맞추던 시대에서 기계가 사람에게 맞추는 시대로 옮겨 온 역사다. 사다리를 한 칸 오를 때마다 번역기가 하나씩 생겼고, 그 아래 층은 시야에서 사라졌다.</p>
+        <div class="table-wrap">
+            <table>
+                <tr><th>시기</th><th>프로그래머가 쓰는 것</th><th>번역기</th><th>감춰진 것</th></tr>
+                <tr><td>1940년대</td><td>기계어 (0과 1, 스위치, 천공 카드)</td><td>없음</td><td>없음</td></tr>
+                <tr><td>1950년대 초</td><td>어셈블리 (MOV, ADD 같은 기호)</td><td>어셈블러</td><td>명령어 번호, 메모리 주소 계산</td></tr>
+                <tr><td>1957년~</td><td>포트란, 이후 C (1972년 전후)</td><td>컴파일러</td><td>레지스터 배치, 명령어 선택</td></tr>
+                <tr><td>1990년대~</td><td>Java, Python, JavaScript</td><td>컴파일러 + 런타임/가상 머신</td><td>메모리 관리, 플랫폼 차이</td></tr>
+                <tr><td>2020년대~</td><td>자연어</td><td>LLM</td><td>문법, API 사용법, 구현 세부</td></tr>
+            </table>
+        </div>
+        <p>매번 저항이 있었다. 존 폰 노이만이 어셈블러를 두고 기계 시간을 사무 작업에 낭비한다며 못마땅해했다는 일화는 유명하다<sup><a href="#ref-3">[3]</a></sup>. 포트란 팀을 이끈 존 배커스는 생성 코드가 손으로 짠 어셈블리만큼 빨라야 한다는 데 집착했다. 그래야만 프로그래머들이 받아들일 거라 봤기 때문이다<sup><a href="#ref-4">[4]</a></sup>.</p>
+        <p>결과는 늘 같았다. 번역기가 충분히 좋아지자 대부분의 사람은 아래 층을 들여다보지 않게 됐다. 어셈블리는 사라지지 않고 운영체제 커널, 임베디드, 성능 튜닝 같은 전문 영역으로 물러났다.</p>
+
+        <h2>LLM은 자연어 컴파일러인가</h2>
+        <p>컴파일러의 본질은 높은 수준의 의도를 낮은 수준의 실행 가능한 표현으로 옮기는 일이다. 그렇게 보면 LLM은 사다리의 새 칸에 놓인 번역기다.</p>
+        <p>"사용자 목록을 가입일 순으로 정렬해서 CSV로 내보내 줘"라고 쓰면 Python 코드가 나온다. 입력은 자연어, 출력은 코드다. 그 코드는 다시 기존 인터프리터나 컴파일러를 거쳐 기계어가 된다. 기존 사다리를 허무는 게 아니라 그 위에 한 층을 더 얹은 셈이다.</p>
+        <p>정의상으로도 무리가 없다. 컴파일러는 한 언어로 쓴 프로그램을 다른 언어로 옮기는 프로그램이고, 목표가 꼭 기계어일 필요는 없다. TypeScript는 JavaScript로 컴파일되고, 초창기 C++ 컴파일러 Cfront는 C++를 C 코드로 바꿨다<sup><a href="#ref-7">[7]</a></sup>. 그러니 프롬프트를 파이썬으로 바꾸는 LLM도 컴파일러다. 물어야 할 것은 "LLM은 컴파일러인가"가 아니라 "얼마나 좋은 컴파일러인가"다.</p>
+        <p>이 직관은 새롭지 않다. 안드레이 카파시는 2023년 초 "가장 핫한 새 프로그래밍 언어는 영어"라고 썼고<sup><a href="#ref-5">[5]</a></sup>, 2025년에는 코드를 거의 읽지 않고 대화만으로 만드는 '바이브 코딩'이라는 말을 퍼뜨렸다<sup><a href="#ref-6">[6]</a></sup>.</p>
+        <p>역사가 보여 주는 패턴도 하나 더 있다. 사다리가 한 칸 오를 때마다 프로그래밍할 수 있는 사람의 수가 크게 늘었다. 스프레드시트 수식이 회계 담당자를 프로그래머로 만들었듯, 자연어 인터페이스는 코드를 읽지 못하는 사람도 소프트웨어를 만들게 한다.</p>
+
+        <h2>자연어 컴파일러는 어떻게 발전하는가</h2>
+        <p>지금의 LLM을 그대로 컴파일러라 부르기엔 아직 메워야 할 간극이 있다. 하지만 이 간극들은 비유를 무너뜨리는 한계라기보다, 자연어 컴파일러가 발전하며 풀어 가는 과제에 가깝다.</p>
+        <p><strong>결정성보다 신뢰도.</strong> 같은 소스에서 같은 바이너리가 나온다는 결정성은 컴파일러의 큰 장점이다. 그러나 결정성은 재현 가능성이지 정확성이 아니다. 2011년 무작위 테스트 도구 Csmith는 GCC와 LLVM에서 알려지지 않았던 버그를 수백 개 찾아냈다<sup><a href="#ref-8">[8]</a></sup>. 결국 중요한 건 얼마나 믿을 수 있느냐다. AI의 실수가 컴파일러 버그보다 드물어지는 시점이 온다면, 비결정성은 더 이상 결정적인 약점이 아니다.</p>
+        <p><strong>생성은 확률적으로, 검증은 엄밀하게.</strong> 신뢰의 근거가 꼭 결정성일 필요도 없다. 정확성을 수학적으로 증명한 C 컴파일러 CompCert<sup><a href="#ref-9">[9]</a></sup>에서는 Csmith도 검증된 핵심부의 오류를 찾지 못했다<sup><a href="#ref-8">[8]</a></sup>. AI가 코드와 함께 테스트, 타입, 형식 증명처럼 기계가 확인할 수 있는 증거를 내놓는다면, 생성 과정이 확률적이어도 결과는 엄밀할 수 있다. AI가 Lean 같은 증명 언어로 수학 증명을 쓰는 흐름<sup><a href="#ref-10">[10]</a></sup>이 그 예고편이다.</p>
+        <p><strong>모호하면 되묻는다.</strong> 자연어는 모호하다. "정렬해 줘"는 오름차순인지, 동률은 어떻게 할지 말하지 않는다. 그런데 프로그래밍 언어도 사실은 "미리 정해 둔 질문 목록"이다. 타입은 무엇인지, null을 허용하는지 같은 답을 코드 작성 전에 전부 받아 내고, 빠지면 에러를 낸다. 발전한 AI는 같은 질문을 필요할 때만, 상황에 맞게 묻는다. 같은 엄밀함을 훨씬 적은 부담으로 얻는 셈이다.</p>
+        <p><strong>대화가 소스가 된다.</strong> 지금 우리는 프롬프트가 아니라 생성된 코드를 저장하고 리뷰한다. 하지만 되묻기가 자리 잡으면 프롬프트와 질문·답변의 기록이 합쳐져 진짜 소스 코드 역할을 할 수 있다. 무엇을 결정했는지와 왜 그렇게 결정했는지가 함께 남는다는 점에서, 오히려 지금의 코드보다 풍부한 소스다.</p>
+        <p><strong>남는 것은 통찰과 책임.</strong> 그래도 모든 간극이 사라지지는 않는다. 사람도 AI도 모호하다고 느끼지 못한 가정은 질문조차 되지 않는다. 여기서 역할이 나뉜다. AI는 예시 입력과 테스트 케이스를 쏟아 내 숨은 가정을 드러내는 데 강하다. 드러난 가정 가운데 무엇이 정말 중요한지 가려내는 일은 맥락과 경험, 가치관을 지닌 사람의 통찰이 맡는다. "이 시스템은 누구를 위해, 무엇을 위해 존재하는가" 같은 질문은 기술이 아니라 통찰의 영역이다.</p>
+        <p>결국 AI가 엄밀해질수록 오류의 원천은 번역기에서 명세로 옮겨 간다. 버그가 사라지는 게 아니라, 사람이 무엇을 원하는지 정하는 지점으로 자리를 옮기는 것이다.</p>
+
+        <h2>코드도, 에이전트도 사라질까</h2>
+        <p>AI가 사람보다 실수를 덜 하는 시점이 오면, 자연어에서 곧바로 실행으로 가는 길이 열린다. 그때 중간 코드와 에이전트라는 두 중간 단계는 지금과 다른 자리로 물러날 가능성이 크다.</p>
+        <p><strong>컴파일러와 인터프리터.</strong> 컴파일러는 한 번 번역한 결과물을 남겨 여러 번 실행하게 한다. 인터프리터는 번역하면서 곧바로 실행한다. 말을 듣고 즉시 행동하는 AI는 컴파일러보다 자연어 인터프리터에 가깝다. 두 방식은 함께 갈 것이다. 한 번뿐인 일은 AI가 바로 행동하고, 수백만 번 반복될 일은 한 번 번역해 저장해 두는 편이 싸고 빠르다.</p>
+        <p><strong>중간 코드를 사람이 읽어야 할까.</strong> 오늘날 컴파일러가 만든 어셈블리를 읽는 개발자는 거의 없다. 읽지 않아도 될 만큼 믿기 때문이다. AI의 오류율이 사람보다 낮아지면 생성된 코드도 같은 길을 갈 것이다. 꼭 들여다봐야 할 때는 지금 바이너리를 역공학하듯, AI가 실행 결과물을 사람이 읽을 수 있는 형태로 다시 풀어 주면 된다. 코드는 사람이 읽는 문서가 아니라 결정을 저장해 둔 캐시가 된다.</p>
+        <p><strong>검증은 읽기에서 증거로.</strong> 사람이 읽지 않는다고 검증이 사라지는 건 아니다. 검증의 주체가 사람의 눈에서 기계가 확인하는 증거로 옮겨 갈 뿐이다. 테스트와 형식 증명, 실행 기록이 그 역할을 맡는다. 다만 항공, 의료, 금융처럼 사고의 책임을 따져야 하는 분야에서는 사람이 감사(audit)할 수 있는 기록이 계속 요구될 것이다.</p>
+        <p><strong>에이전트는 보조 소프트웨어인가.</strong> 오늘의 AI 에이전트에는 모델의 부족함을 메우는 장치가 많다. 작업을 잘게 쪼개는 워크플로, 실패하면 다시 시도하는 반복 로직, 길을 잃지 않게 붙잡아 두는 프롬프트 체인 같은 것들이다. 모델이 발전할수록 이런 보조 장치는 모델 안으로 흡수되며 사라질 가능성이 크다.</p>
+        <p>그래도 사라지지 않는 것이 있다. 아무리 똑똑한 AI도 세상에 영향을 주려면 손이 필요하고, 어떤 시스템에 접근할 수 있는지 정하는 권한과 안전의 경계도 필요하다. 프로그램이 아무리 똑똑해져도 운영체제가 없어지지 않은 것처럼, 에이전트는 '똑똑함을 보충하는 장치'에서 '행동의 통로이자 경계'로 성격이 바뀔 것이다.</p>
+
+        <h2>AI로 AI를 만든다: 부트스트래핑의 재현</h2>
+        <p>부트스트래핑 비유가 가장 정확히 들어맞는 곳은 바로 여기다. 첫 컴파일러는 사람이 만들었지만, 그다음 컴파일러들은 컴파일러가 만들었다. AI도 같은 궤도에 올라섰다.</p>
+        <p>지금의 모델은 다음 모델을 만드는 여러 단계에 관여한다. 학습·평가 코드를 작성하고, 합성 데이터를 생성하고, 다른 모델의 출력을 채점한다. 증류(distillation)에서는 큰 모델이 작은 모델의 선생이 된다. 사람은 여전히 방향을 정하지만, 손이 닿는 범위는 세대마다 줄어든다.</p>
+        <p>여기서 떠오르는 고전이 켄 톰슨의 1984년 튜링상 강연 「신뢰를 신뢰하는 것에 대한 성찰(Reflections on Trusting Trust)」<sup><a href="#ref-1">[1]</a></sup>이다. 컴파일러에 백도어를 심고, 그 컴파일러가 자기 자신을 컴파일할 때 백도어를 복제하게 만든다. 그러면 소스 코드를 아무리 읽어도 흔적이 보이지 않는다. 자기 자신을 만드는 도구는 소스만 봐서는 신뢰할 수 없다는 교훈이다.</p>
+        <p>AI에 대입하면 질문이 날카로워진다. 모델이 다음 모델을 만드는 과정에 깊이 참여할수록 사람이 검증할 수 있는 지점은 줄어든다. 의도하지 않은 편향이나 오류가 세대를 거치며 조용히 증폭될 수 있다. 컴파일러 세계가 데이비드 휠러의 DDC(diverse double-compiling)<sup><a href="#ref-11">[11]</a></sup> 같은 검증 기법을 만들었듯, AI에도 해석 가능성 연구와 독립적인 평가 체계가 필요하다.</p>
+
+        <h2>프로그래머는 어디로 가는가</h2>
+        <p>어셈블리 프로그래머는 사라지지 않았다. 대부분 고급 언어 프로그래머가 되었다. 이번에도 직업이 없어지기보다 무게중심이 이동할 가능성이 크다.</p>
+        <ul>
+            <li><strong>명세</strong>: 무엇을 만들지 모호함 없이 표현하는 능력. 좋은 프롬프트는 결국 좋은 명세이고, 자연어로 정확하게 쓰는 능력이 곧 프로그래밍 능력이 된다.</li>
+            <li><strong>검증</strong>: 생성된 결과가 맞는지 판별하는 능력. 테스트 설계, 코드 리뷰, 엣지 케이스를 떠올리는 감각이 더 중요해진다.</li>
+            <li><strong>설계</strong>: 시스템의 경계와 구조를 정하는 일. 코드 한 줄은 싸졌지만, 잘못된 구조의 비용은 그대로다.</li>
+        </ul>
+        <p>역설도 하나 있다. 추상화가 높아질수록 아래 층을 이해하는 사람은 희소해지고, 그래서 더 귀해진다. 지금도 컴파일러 버그나 성능 문제를 파고들 수 있는 사람은 드물고 대우받는다. 생성된 코드가 왜 그렇게 동작하는지 읽어 낼 수 있는 사람도 같은 길을 걸을 것이다.</p>
+
+        <h2>맺으며</h2>
+        <p>LLM이 자연어 컴파일러라는 비유는 방향은 맞고, 세부는 아직 미완성이다. 결정성, 명세, 검증이라는 세 간극이 메워질 때 비로소 프롬프트가 진짜 소스 코드가 될 것이다.</p>
+        <p>그리고 AI가 AI를 만드는 부트스트래핑은 이미 시작됐다. 컴파일러가 자기 호스팅에 도달했을 때 우리는 더 강력한 도구를 얻었지만, 동시에 톰슨의 질문도 얻었다. 무엇을, 어디까지 신뢰할 것인가. 사다리를 한 칸 더 오르는 지금, 그 질문은 40여 년 전보다 훨씬 무겁게 돌아와 있다.</p>
+
+        <hr>
+        <p class="afterword">이 글 역시 자연어로 쓰였다. 필자가 평소 가지고 있던 생각들을 Claude에게 전해 초안을 얻었고, 여러 번의 토론과 검토를 거쳐 네 번째 원고로 완성했다. 생각과 판단은 필자의 몫, 문장을 다듬는 일은 함께한 셈이다.</p>
+
+        <h2>참고 문헌</h2>
+        <ol class="refs">
+            <li id="ref-1">Ken Thompson, <a href="https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf" target="_blank">"Reflections on Trusting Trust"</a>, Communications of the ACM 27(8), 1984. 튜링상 수상 강연.</li>
+            <li id="ref-2">Graydon Hoare, <a href="https://mail.mozilla.org/pipermail/rust-dev/2011-April/000330.html" target="_blank">rust-dev 메일링 리스트, rustc 자기 호스팅 발표</a>, 2011년 4월.</li>
+            <li id="ref-3">John A. N. Lee가 전한 폰 노이만 일화, <a href="https://www.cs.umd.edu/class/fall2023/cmsc430/Intro.html" target="_blank">메릴랜드대 CMSC 430 강의 노트에 인용</a>. 2차 출처.</li>
+            <li id="ref-4">John Backus, <a href="https://www.softwarepreservation.org/projects/FORTRAN/paper/p25-backus.pdf" target="_blank">"The History of FORTRAN I, II, and III"</a>, History of Programming Languages, ACM, 1978/1981.</li>
+            <li id="ref-5">Andrej Karpathy, <a href="https://x.com/karpathy/status/1617979122625712128" target="_blank">X 게시물</a>, 2023년 1월 24일.</li>
+            <li id="ref-6">Andrej Karpathy, <a href="https://x.com/karpathy/status/1886192184808149383" target="_blank">X 게시물 ('vibe coding')</a>, 2025년 2월 2일.</li>
+            <li id="ref-7">Bjarne Stroustrup, <a href="https://www.softwarepreservation.org/projects/c_plus_plus" target="_blank">Cfront 소스와 자료, C++ Historical Sources Archive</a>, Computer History Museum Software Preservation Group.</li>
+            <li id="ref-8">Xuejun Yang, Yang Chen, Eric Eide, John Regehr, <a href="https://www-old.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf" target="_blank">"Finding and Understanding Bugs in C Compilers"</a>, PLDI 2011. [<a href="https://www.doi.org/10.1145/1993316.1993532" target="_blank">DOI</a>]</li>
+            <li id="ref-9">Xavier Leroy, <a href="https://xavierleroy.org/publi/compcert-CACM.pdf" target="_blank">"Formal Verification of a Realistic Compiler"</a>, Communications of the ACM 52(7), 2009.</li>
+            <li id="ref-10">Thomas Hubert 외, <a href="https://doi.org/10.1038/s41586-025-09833-y" target="_blank">"Olympiad-level formal mathematical reasoning with reinforcement learning"</a>, Nature, 2025. (AlphaProof)</li>
+            <li id="ref-11">David A. Wheeler, <a href="https://arxiv.org/abs/1004.5534" target="_blank">"Fully Countering Trusting Trust through Diverse Double-Compiling"</a>, 박사학위 논문, George Mason University, 2009.</li>
+        </ol>
+
+        <div class="back"><a href="../index.html#essays">← 홈으로</a></div>
+    </article>
+</body>
+
+</html>
