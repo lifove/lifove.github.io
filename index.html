@@ -8,6 +8,7 @@
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
     <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="description" content="">
     <meta name="author" content="">
 
@@ -82,11 +83,28 @@
     ['Japan', 5]
 	      ]);
 
-		var options = {width: 950, height: 561, colors:['green','blue']};
-
 		var container = document.getElementById('travel');
 		var geochart = new google.visualization.GeoChart(container);
-		geochart.draw(data, options);
+
+		function draw() {
+			// Keep the original 950x561 size on desktop; shrink proportionally on narrow screens.
+			var w = container.offsetWidth >= 940 ? 950 : container.offsetWidth;
+			var options = {width: w, height: Math.round(w * 561 / 950), colors:['green','blue']};
+			geochart.draw(data, options);
+		}
+		draw();
+
+		var resizeTimer;
+		var lastWidth = container.offsetWidth;
+		window.addEventListener('resize', function() {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(function() {
+				if (container.offsetWidth !== lastWidth) {
+					lastWidth = container.offsetWidth;
+					draw();
+				}
+			}, 200);
+		});
 		};
 	</script>
 

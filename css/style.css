@@ -752,3 +752,122 @@ footer  ul.footer-menu li:first-child a {
 
 
 
+/* ----------------------------------------------------
+    RESPONSIVE
+    Desktop (>= 980px) layout is unchanged; these rules
+    only apply to tablets and phones.
+----------------------------------------------------- */
+iframe { max-width: 100%; }
+
+@media (max-width: 980px) {
+    /* Header: no longer fixed; logo on top, nav wraps below */
+    #header-wrap {
+        position: relative;
+        height: auto;
+        /* the 70px background tile has a green top line; don't repeat it vertically */
+        background: #252424 url(../images/header-bg.png) repeat-x left top;
+    }
+    header {
+        width: auto;
+        height: auto;
+        padding: 20px 20px 10px 20px;
+    }
+    header:after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+    header hgroup {
+        position: relative;
+        top: 0;
+        max-width: 100%;
+        background-size: contain;
+    }
+    header nav {
+        float: none;
+        margin-top: 10px;
+    }
+    header nav ul {
+        margin-right: 0;
+    }
+    header nav ul li {
+        float: none;
+        display: inline-block;
+    }
+    header nav ul a:link, header nav ul a:visited {
+        margin-right: 14px;
+        line-height: 30px;
+    }
+
+    /* Main layout: fluid width */
+    .content-wrap,
+    footer {
+        width: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .content-wrap section {
+        padding-top: 100px;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+    section#main {
+        width: auto;
+        padding-top: 30px;
+    }
+    section#main .intro-box {
+        float: none;
+        width: auto;
+        min-height: 0;
+    }
+    .slider-wrapper {
+        float: none;
+        margin: 10px auto 50px auto;
+    }
+    .content-wrap section .row .col,
+    .content-wrap section .primary,
+    .content-wrap section aside {
+        float: none;
+        width: auto;
+    }
+    .content-wrap section .row .mid {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* Footer */
+    footer {
+        padding-top: 100px;
+    }
+    footer .footer-content {
+        width: auto;
+        top: -80px;
+    }
+    footer ul.footer-menu li a {
+        line-height: 2em;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+    p.intro { font-size: 16px; }
+    .content-wrap,
+    footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    /* Slider arrows sit outside the frame; hide them, bullets remain */
+    .slider-wrapper .nivo-directionNav {
+        display: none;
+    }
+}
+
+@media (max-width: 460px) {
+    /* Scale the fixed-size slider (420px frame) to fit small phones */
+    .slider-wrapper {
+        zoom: 0.75;
+    }
+}
