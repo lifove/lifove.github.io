@@ -45,7 +45,7 @@
                 <tr><td>1950년대 초</td><td>어셈블리 (MOV, ADD 같은 기호)</td><td>어셈블러</td><td>명령어 번호, 메모리 주소 계산</td><td>수식을 정확히 옮겨 적는 일 (마리너 1호, 1962)</td></tr>
                 <tr><td>1957년~</td><td>포트란, 이후 C (1972년 전후)</td><td>컴파일러</td><td>레지스터 배치, 명령어 선택</td><td>코드에 깔린 가정을 검증하는 일 (아리안 5, 1996)</td></tr>
                 <tr><td>1990년대~</td><td>Java, Python, JavaScript</td><td>컴파일러 + 런타임/가상 머신</td><td>메모리 관리, 플랫폼 차이</td><td>명세가 지켜졌는지 확인하는 일 (마스 클라이밋 오비터, 1999)</td></tr>
-                <tr><td>2020년대~</td><td>자연어</td><td>LLM</td><td>문법, API 사용법, 구현 세부</td><td>결과의 사실 여부를 확인하고 책임지는 일 (Mata v. Avianca, 2023)</td></tr>
+                <tr><td>2020년대~</td><td>자연어</td><td>LLM</td><td>문법, API 사용법, 구현 세부</td><td>결과의 사실 여부를 확인하고 책임지는 일 (Mata v. Avianca, 2023; 에어캐나다 챗봇, 2024)</td></tr>
             </table>
         </div>
         <p>매번 저항이 있었다. 존 폰 노이만이 어셈블러를 두고 기계 시간을 사무 작업에 낭비한다며 못마땅해했다는 일화는 유명하다<sup><a href="#ref-3">[3]</a></sup>. 포트란 팀을 이끈 존 배커스는 생성 코드가 손으로 짠 어셈블리만큼 빨라야 한다는 데 집착했다. 그래야만 프로그래머들이 받아들일 거라 봤기 때문이다<sup><a href="#ref-4">[4]</a></sup>.</p>
@@ -57,8 +57,8 @@
         <p><strong>마리너 1호 (1962): 옮겨 적기의 실수.</strong> NASA의 첫 금성 탐사선 마리너 1호는 발사 293초 만에 지상 안전 요원에 의해 파괴됐다. 원인 가운데 하나는 손으로 쓴 유도 방정식을 코드로 옮기면서 기호 위의 가로줄(overbar) 하나를 빠뜨린 것이었다<sup><a href="#ref-14">[14]</a></sup>. 아서 C. 클라크는 이를 "역사상 가장 비싼 하이픈"이라 불렀다. 컴퓨터는 받은 수식을 정확히 계산했다. 틀린 것은 수식이었다.</p>
         <p><strong>아리안 5 (1996): 검증되지 않은 가정.</strong> 유럽의 아리안 5 로켓은 첫 비행에서 이륙 약 40초 만에 공중 분해됐다. 아리안 4에서 그대로 가져온 관성 기준 장치 소프트웨어가 64비트 실수 값을 16비트 정수로 바꾸다 오버플로를 일으켰다. 아리안 4의 비행 조건에서는 그 값이 범위를 넘을 수 없다는 분석이 있었기에 보호 코드를 일부러 빼 두었는데, 더 빠른 아리안 5에서는 그 가정이 성립하지 않았다. 게다가 문제의 기능은 이륙 뒤에는 아무 쓸모가 없었다<sup><a href="#ref-15">[15]</a></sup>. 언어와 컴파일러는 제 역할을 다했다. 검증되지 않은 것은 사람의 가정이었다.</p>
         <p><strong>마스 클라이밋 오비터 (1999): 명세는 있었지만 확인이 없었다.</strong> 화성 기후 탐사선은 화성 궤도 진입 중에 사라졌다. 인터페이스 명세는 추력 데이터를 뉴턴·초 단위로 넘기도록 정해 두었지만, 록히드 마틴의 지상 소프트웨어는 파운드·초 단위로 값을 내보냈다. 4.45배의 오차가 몇 달 동안 쌓였고, 일부 항법 담당자가 이상을 눈치챘지만 문제는 끝내 해결되지 않았다<sup><a href="#ref-16">[16]</a></sup>. 요구사항을 정확히 적어 두었다고 생각해도, 그것이 지켜졌는지 확인하는 과정이 없으면 일은 언제든 실패할 수 있다.</p>
-        <p><strong>Mata v. Avianca (2023): 번역기에 책임을 넘길 수는 없다.</strong> 미국 뉴욕 남부 연방지방법원에서 한 변호인단이 ChatGPT가 지어낸 판례들을 인용한 서면을 제출했다. 법원은 존재하지 않는 판례를 확인 없이 제출한 변호사들과 로펌에 5,000달러의 제재금을 부과했다<sup><a href="#ref-17">[17]</a></sup>. 도구가 무엇이었든, 서면에 서명한 사람이 책임을 졌다.</p>
-        <p>네 사례 모두에서 번역기는 주어진 것을 충실히 처리했다. 실패는 그 위, 사람이 무엇을 원하는지 정하고 그것이 제대로 전달되었는지 확인하는 지점에서 일어났다. 추상화는 일을 감추지만, 책임까지 감추지는 않는다.</p>
+        <p><strong>Mata v. Avianca (2023)와 에어캐나다 챗봇 (2024): 번역기에 책임을 넘길 수는 없다.</strong> 미국 뉴욕 남부 연방지방법원에서 한 변호인단이 ChatGPT가 지어낸 판례들을 인용한 서면을 제출했다. 법원은 존재하지 않는 판례를 확인 없이 제출한 변호사들과 로펌에 5,000달러의 제재금을 부과했다<sup><a href="#ref-17">[17]</a></sup>. 이듬해 캐나다에서는 같은 질문이 기업을 향했다. 에어캐나다 웹사이트의 챗봇은 가족상을 당한 승객에게 정가로 표를 산 뒤 90일 안에 신청하면 유족 할인 운임과의 차액을 돌려받을 수 있다고 안내했다. 그러나 실제 규정은 비행 전에 신청해야 한다는 것이었다. 환불을 거절당한 승객이 소를 제기하자 에어캐나다는 챗봇이 "자기 행동에 스스로 책임지는 별개의 법적 주체"라고 주장했다. 브리티시컬럼비아 민사분쟁심판소(Civil Resolution Tribunal)는 이 주장을 받아들이지 않았다. 챗봇도 회사 웹사이트의 일부이므로 회사가 그 정보에 전적으로 책임이 있다고 보고, 운임 차액을 배상하도록 했다<sup><a href="#ref-18">[18]</a></sup>. 도구가 무엇이었든, 그 결과를 내놓은 사람과 조직이 책임을 졌다.</p>
+        <p>모든 사례에서 번역기는 주어진 것을 충실히 처리했다. 실패는 그 위, 사람이 무엇을 원하는지 정하고 그것이 제대로 전달되었는지 확인하는 지점에서 일어났다. 추상화는 일을 감추지만, 책임까지 감추지는 않는다.</p>
 
         <h2>LLM은 자연어 컴파일러인가</h2>
         <p>컴파일러의 본질은 높은 수준의 의도를 낮은 수준의 실행 가능한 표현으로 옮기는 일이다. 그렇게 보면 LLM은 사다리의 새 칸에 놓인 번역기다.</p>
@@ -126,6 +126,7 @@
             <li id="ref-15">ESA, <a href="https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report" target="_blank">"Ariane 501 – Presentation of Inquiry Board report"</a> (J. L. Lions 위원장), 1996.</li>
             <li id="ref-16">Mars Climate Orbiter Mishap Investigation Board, <a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" target="_blank">"Phase I Report"</a>, NASA, 1999년 11월 10일; <a href="https://en.wikipedia.org/wiki/Mars_Climate_Orbiter" target="_blank">Wikipedia, "Mars Climate Orbiter"</a>.</li>
             <li id="ref-17"><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank"><em>Mata v. Avianca, Inc.</em></a>, No. 22-cv-1461 (S.D.N.Y.), 제재 결정 2023년 6월 22일.</li>
+            <li id="ref-18"><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do" target="_blank"><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149</a>, British Columbia Civil Resolution Tribunal, 2024년 2월 14일; <a href="https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada" target="_blank">Wikipedia, "Moffatt v. Air Canada"</a>.</li>
         </ol>
 
         <div class="back"><a href="../index.html#essays">← 홈으로</a></div>
