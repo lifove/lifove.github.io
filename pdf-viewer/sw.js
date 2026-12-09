@@ -15,6 +15,18 @@ self.addEventListener('fetch', (event) => {
         try {
           const form = await event.request.formData()
           const file = form.get('file')
+          // 파일이 없고 링크(텍스트)만 왔으면 링크를 앱에 넘긴다 (예: 카카오톡·브라우저에서 공유한 드라이브 링크)
+          if (!file || typeof file === 'string') {
+            const text = [form.get('url'), form.get('text'), form.get('title')]
+              .filter((v) => typeof v === 'string')
+              .join(' ')
+            if (text.trim()) {
+              return Response.redirect(
+                self.registration.scope + '?sharedLink=' + encodeURIComponent(text),
+                303,
+              )
+            }
+          }
           if (file && typeof file !== 'string') {
             const cache = await caches.open(SHARE_CACHE)
             await cache.put(
