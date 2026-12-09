@@ -6,10 +6,25 @@
     <link rel="manifest" href="/pdf-viewer/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/pdf-viewer/icon-192.png" />
     <meta name="theme-color" content="#eceef4" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // 첫 화면이 하얗게 번쩍이지 않도록, 앱이 뜨기 전에 저장된 테마를 먼저 적용한다
+      ;(function () {
+        var saved = localStorage.getItem('dark')
+        var dark =
+          saved !== null
+            ? saved === '1'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', dark ? '#1e2025' : '#eceef4')
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Lifove PDF Viewer</title>
-    <script type="module" crossorigin src="/pdf-viewer/assets/index-gS__Ey0a.js"></script>
-    <link rel="stylesheet" crossorigin href="/pdf-viewer/assets/index-FKhZbLXM.css">
+    <script type="module" crossorigin src="/pdf-viewer/assets/index-D1BVvg1u.js"></script>
+    <link rel="stylesheet" crossorigin href="/pdf-viewer/assets/index-DqJhyJoj.css">
   </head>
   <body>
     <div id="root"></div>
