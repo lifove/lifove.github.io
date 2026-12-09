@@ -1,0 +1,21 @@
+{
+  "name": "Lifove PDF Viewer",
+  "short_name": "PDF Viewer",
+  "description": "논문 읽기에 맞춘 간단한 PDF 뷰어",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfbff",
+  "theme_color": "#eceef4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
