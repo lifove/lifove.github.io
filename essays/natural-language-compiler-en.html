@@ -26,7 +26,7 @@
 
     <article>
         <h1>The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI</h1>
-        <div class="meta">November 27, 2026 (revised November 30) · Jaechang Nam</div>
+        <div class="meta">November 27, 2026 (revised November 30 and December 12) · Jaechang Nam</div>
         <div class="lang"><a href="natural-language-compiler.html">한국어</a> | <strong>English</strong></div>
 
         <h2>Introduction: The Day a Compiler Compiled Itself</h2>
@@ -67,6 +67,21 @@
         <p>This intuition is not new. In early 2023, Andrej Karpathy wrote that "the hottest new programming language is English"<sup><a href="#ref-5">[5]</a></sup>, and in 2025 he popularized the term "vibe coding" for building software mostly through conversation, barely reading the code<sup><a href="#ref-6">[6]</a></sup>.</p>
         <p>History shows one more pattern. Every time the ladder rose by a rung, the number of people who could program grew dramatically. Just as spreadsheet formulas turned accountants into programmers, natural language interfaces let people who cannot read code build software.</p>
 
+        <h2>Dijkstra's Objection: Is Natural Language Programming Foolish?</h2>
+        <p>The sharpest objection to this analogy was raised nearly half a century ago. In the late 1970s, Edsger W. Dijkstra wrote a short note, "On the foolishness of 'natural language programming'" (EWD667)<sup><a href="#ref-19">[19]</a></sup>. His argument has four main points.</p>
+        <ul>
+            <li><strong>Formal symbols are a privilege, not a burden.</strong> A formal language keeps us from writing the kind of nonsense that is almost impossible to avoid in natural language. It is thanks to symbols that schoolchildren can now do what once only geniuses could.</li>
+            <li><strong>Changing the interface is not just dividing the work.</strong> Letting the machine carry more of the load sounds like it should make life easier for people, but the cost of communicating across the interface has to be added, and the work on both sides can grow. That is why he favored "narrow interfaces."</li>
+            <li><strong>Mathematics advanced by moving toward symbols.</strong> Greek mathematics stayed verbal and pictorial, and Islamic algebra lost its momentum when it fell back on a rhetorical style. Western European mathematics leapt forward on the symbolisms of Vieta, Descartes, Leibniz, and Boole. Going back to natural language would reverse that progress.</li>
+            <li><strong>Easy programming is programming in which mistakes go unnoticed.</strong> He called the declining command of one's own native tongue "The New Illiteracy," and suspected that machines programmed in our native tongues would be as hard to build as they would be to use.</li>
+        </ul>
+        <p>This is not an objection to wave away. The cases above actually take Dijkstra's side. Mata v. Avianca, with its nonexistent cases dressed in plausible prose, is a textbook example of a mistake that goes unnoticed. Even so, this essay keeps the natural language compiler analogy, for the following reasons.</p>
+        <p><strong>Natural language does not replace formal languages; it becomes the entrance to them.</strong> Dijkstra was aiming at a world where formal symbols are abandoned and machines are commanded directly in our native tongues. What today's natural language compiler produces is still a formal language: Python code, types, tests, Lean proofs. Interestingly, in the same note Dijkstra wrote that if natural language had been our only interface from the start, computing would have become a "black art" of bootstrapping our way up to a formal system. That bootstrapping is exactly what LLMs automate. The rigor of formal symbols does not disappear. It moves from the step where people type input to the step where machines check the output.</p>
+        <p><strong>The work that grows is specification and verification.</strong> Dijkstra was right that changing the interface can increase the work on both sides. The question is what grows. As the cases above show, what grows is deciding what we want and checking that it was delivered. This is where his warning and this essay's argument meet. The difference is that the machines of 1979 could not ask back. A formal language is a fixed narrow interface that demands every answer up front. A translator that asks clarifying questions narrows the interface only where the request is ambiguous, adjusting to the situation.</p>
+        <p><strong>Mathematics did not abandon natural language either.</strong> No one disputes that symbols propelled mathematics forward. Yet mathematical papers are still written in a mix of natural language and symbols. Theorems are stated in symbols, but why a theorem matters and what idea a proof follows are explained in prose. Symbolism did not eliminate natural language; it laid a rigorous layer beneath it. Programming is likely to take the same shape: intent written in natural language, contracts written in formal languages.</p>
+        <p><strong>Lowering the threshold is Dijkstra's own logic as well.</strong> His remark that symbols let schoolchildren do the work of yesterday's geniuses is the logic of the abstraction ladder itself. The natural language compiler lowers that threshold once more. What keeps that ease from becoming the ease of making unnoticed mistakes is verification.</p>
+        <p>So Dijkstra's note is better read not as a refutation of the analogy, but as a list of conditions it must meet to hold. The "New Illiteracy" he worried about becomes an even greater risk in the era of the natural language compiler, because the ability to write precisely in natural language becomes the ability to program.</p>
+
         <h2>How the Natural Language Compiler Will Evolve</h2>
         <p>There are still gaps to close before today's LLMs can simply be called compilers. But these gaps are less limits that break the analogy than challenges the natural language compiler will work through as it matures.</p>
         <p><strong>Reliability over determinism.</strong> Determinism, the same source always yielding the same binary, is a great strength of compilers. But determinism means reproducibility, not correctness. In 2011, the random testing tool Csmith found hundreds of previously unknown bugs in GCC and LLVM<sup><a href="#ref-8">[8]</a></sup>. What ultimately matters is how far we can trust the result. If AI mistakes ever become rarer than compiler bugs, non-determinism will no longer be a decisive weakness.</p>
@@ -100,7 +115,7 @@
         <p>There is a paradox, too. The higher the abstraction rises, the scarcer, and therefore more valuable, the people who understand the layers below become. Even now, people who can dig into compiler bugs or performance problems are rare and well regarded. People who can read why generated code behaves the way it does will follow the same path.</p>
 
         <h2>Closing</h2>
-        <p>The analogy of the LLM as a natural language compiler points in the right direction, but its details are still unfinished. Only when the three gaps of determinism, specification, and verification are closed will the prompt become true source code.</p>
+        <p>The analogy of the LLM as a natural language compiler points in the right direction, but its details are still unfinished. The warning Dijkstra issued half a century ago points precisely at what remains unfinished. Only when the three gaps of determinism, specification, and verification are closed will the prompt become true source code.</p>
         <p>And the bootstrapping of AI building AI has already begun. When compilers reached self-hosting, we gained more powerful tools, but we also gained Thompson's question: what should we trust, and how far? As we climb one more rung of the ladder, that question has returned far heavier than it was some forty years ago.</p>
 
         <hr>
@@ -127,6 +142,7 @@
             <li id="ref-16">Mars Climate Orbiter Mishap Investigation Board, <a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" target="_blank">"Phase I Report"</a>, NASA, November 10, 1999; <a href="https://en.wikipedia.org/wiki/Mars_Climate_Orbiter" target="_blank">Wikipedia, "Mars Climate Orbiter"</a>.</li>
             <li id="ref-17"><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank"><em>Mata v. Avianca, Inc.</em></a>, No. 22-cv-1461 (S.D.N.Y.), sanctions opinion, June 22, 2023.</li>
             <li id="ref-18"><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do" target="_blank"><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149</a>, British Columbia Civil Resolution Tribunal, February 14, 2024; <a href="https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada" target="_blank">Wikipedia, "Moffatt v. Air Canada"</a>.</li>
+            <li id="ref-19">Edsger W. Dijkstra, <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html" target="_blank">"On the foolishness of 'natural language programming'" (EWD667)</a>, E. W. Dijkstra Archive, University of Texas at Austin; also in F. L. Bauer et al. (eds.), <em>Program Construction</em>, LNCS 69, Springer, 1979. [<a href="https://doi.org/10.1007/BFb0014656" target="_blank">DOI</a>]</li>
         </ol>
 
         <div class="back"><a href="../index.html#essays">← Back to home</a></div>
