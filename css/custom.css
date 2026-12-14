@@ -1,0 +1,35 @@
+/* ----------------------------------------------------
+    Readability overrides for the PageOne template.
+    The original template (css/style.css, by Styleshout,
+    credited in the footer) is left untouched; this file
+    is loaded after it and only changes what is needed.
+----------------------------------------------------- */
+
+/* Plain light background instead of the textured tile,
+   darker text, and no white text shadow (it blurred the letters). */
+body {
+    background: #f7f6f2;
+    color: #222222;
+    text-shadow: none;
+}
+
+/* Bold must look bold everywhere. */
+strong, b {
+    font-weight: 700;
+}
+
+/* Tablets and phones: fonts that have real bold weights
+   (Georgia is not installed on most phones, and the
+   phone's fallback serif font often has no bold), and a
+   larger base size. */
+@media (max-width: 980px) {
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                     "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto,
+                     Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.7;
+    }
+    p.intro { font-size: 18px; }
+    p.tiny { font-size: 14px; }
+}

@@ -21,9 +21,8 @@ body {
     font-family: Georgia, Serif;
     font-size: 17px;
     line-height: 1.8;
-    color: #3B3B3B;
-    background: url(../images/bg.png) left top repeat;
-    text-shadow: 1px 1px 0 rgba(255, 255, 255, 1);
+    color: #222222;
+    background: #f7f6f2;
 }
 
 a:link, a:visited {
@@ -211,7 +210,7 @@ ul.essay-archive li {
 
 @media (max-width: 600px) {
     body {
-        font-size: 16px;
+        font-size: 17px;
     }
 
     h1 {
@@ -228,4 +227,18 @@ ul.essay-archive li {
         margin-left: 10px;
         font-size: 11px;
     }
+}
+
+/* Phones and tablets: fonts with real bold weights (Georgia is missing
+   on most phones and the fallback serif often has no bold). */
+@media (max-width: 980px) {
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                     "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto,
+                     Helvetica, Arial, sans-serif;
+    }
+}
+
+strong, b {
+    font-weight: 700;
 }
