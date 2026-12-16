@@ -83,7 +83,7 @@ article {
     padding: 110px 16px 40px;
 }
 
-h1, h2 {
+h1, h2, h3 {
     font-family: 'MerriweatherBold', Serif;
     font-weight: normal;
 }
@@ -101,6 +101,13 @@ h2 {
     margin: 2.2em 0 0.6em;
     padding-top: 30px;
     background: url(../images/section-sep.png) repeat-x left top;
+}
+
+h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    color: #046416;
+    margin: 1.6em 0 0.5em;
 }
 
 p {
