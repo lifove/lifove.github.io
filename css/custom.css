@@ -74,6 +74,13 @@ header hgroup h1 a img {
     header hgroup { top: 0; }
 }
 
+/* Menu starts right after the logo instead of at the right edge. */
+header nav {
+    float: none;
+    margin: 0 0 0 70px;
+    padding-top: 25px;   /* padding, not margin: a top margin would push the whole header down */
+}
+
 /* Publications: linked paper titles and proceedings names go without the
    underline (the link colour is enough, and many underlined lines looked busy).
    The underline comes back on hover. */
@@ -83,4 +90,58 @@ header hgroup h1 a img {
 }
 #publications b > a:hover, #publications a.venue:hover {
     text-decoration: underline;
+}
+
+/* Phones and tablets: keep the menu on top while scrolling, in one short
+   row (the logo, then the menu, which scrolls sideways), so it does not
+   cover much of the screen. */
+@media (max-width: 980px) {
+    #header-wrap {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        z-index: 99999;
+    }
+    header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 6px 16px;
+    }
+    header:after {
+        display: none;
+    }
+    header hgroup {
+        flex: none;
+    }
+    header hgroup h1 a,
+    header hgroup h1 a:link,
+    header hgroup h1 a:visited,
+    header hgroup h1 a:hover {
+        font-size: 20px;
+        gap: 8px;
+    }
+    header hgroup h1 a img {
+        height: 32px;
+    }
+    header nav {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+    header nav ul {
+        margin: 0;
+        white-space: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    header nav ul::-webkit-scrollbar {
+        display: none;
+    }
+    header nav ul a:link, header nav ul a:visited {
+        margin-right: 16px;
+        line-height: 32px;
+    }
 }
