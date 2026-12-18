@@ -14,6 +14,20 @@
 
     <title>Jaechang Nam</title>
 
+    <script>
+    /* Language: ?lang=ko|en, then the saved choice, then the browser's first language. */
+    (function () {
+        var l = (location.search.match(/[?&]lang=(ko|en)\b/) || [])[1];
+        if (!l) { try { l = localStorage.getItem('lang'); } catch (e) {} }
+        if (l !== 'ko' && l !== 'en') {
+            var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            l = /^ko\b/i.test(n) ? 'ko' : 'en';
+        }
+        document.documentElement.className += ' lang-' + l;
+        document.documentElement.lang = l;
+    })();
+    </script>
+
     <link rel="stylesheet" href="css/style.css?v=2" type="text/css" media="screen" />
     <link rel="stylesheet" href="css/nivo-slider.css" type="text/css" />
     <link rel="stylesheet" href="css/jquery.fancybox-1.3.4.css" type="text/css" />
@@ -31,6 +45,7 @@
     <script src="js/jquery.easing-1.3.pack.js"></script>
     <script src="js/jquery.fancybox-1.3.4.pack.js"></script>
     <script src="js/init.js"></script>
+    <script src="js/lang.js"></script>
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     <script type="text/javascript">
 
@@ -124,14 +139,15 @@
 
         <nav>
             <ul>
-                <li><a href="#main">Home</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#essays">Essays</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#work">Work Experience</a></li>
-                 <li><a href="#service">Service</a></li>
-                <li><a href="#applications">Applications</a></li>
-                <li><a href="#others">Others</a></li>
+                <li><a href="#main"><span class="en-only">Home</span><span class="ko-only">홈</span></a></li>
+                <li><a href="#publications"><span class="en-only">Publications</span><span class="ko-only">논문</span></a></li>
+                <li><a href="#essays"><span class="en-only">Essays</span><span class="ko-only">에세이</span></a></li>
+                <li><a href="#education"><span class="en-only">Education</span><span class="ko-only">학력</span></a></li>
+                <li><a href="#work"><span class="en-only">Work Experience</span><span class="ko-only">경력</span></a></li>
+                 <li><a href="#service"><span class="en-only">Service</span><span class="ko-only">학술 활동</span></a></li>
+                <li><a href="#applications"><span class="en-only">Applications</span><span class="ko-only">애플리케이션</span></a></li>
+                <li><a href="#others"><span class="en-only">Others</span><span class="ko-only">기타</span></a></li>
+                <li><a id="lang-toggle" href="javascript:;" title="Language"><span class="en-only">한국어</span><span class="ko-only">English</span></a></li>
             </ul>
         </nav>
 
@@ -147,7 +163,7 @@
         <div class="intro-box">
            <h1>JC Nam</h1>
 
-           <p class="intro">
+           <p class="intro en-only">
 		Associate Professor
 		<br/>
 		<a href=https://hguisel.github.io/ target=_NEW>Intelligent Software Engineering Lab (ISEL)</a>
@@ -164,6 +180,22 @@
 		<br/>
 		<!--<p class="tiny">(Download JC's photo: [<a href=img/JC_w360.jpg target=_NEW>w360px</a>], [<a href=img/JC_w500.jpg target=_NEW>w500px</a>], [<a href=img/JC_w2333.jpg target=_NEW>w2333px</a>])</p>-->
 
+           </p>
+           <p class="intro ko-only">
+		부교수
+		<br/>
+		<a href=https://hguisel.github.io/ target=_NEW>지능형 소프트웨어공학 연구실 (ISEL)</a>
+		<br/>
+		<a href=http://csee.handong.edu/ target=_NEW>전산전자공학부</a>
+		<br/>
+		<a href=http://www.handong.edu/ target=_NEW>한동대학교</a>
+		<br/>
+		<b>이메일: </b>jcnam /at/ handong.edu
+		<br/>
+		<b>연구실: </b> NTH407
+		<br/>
+		<b>약속잡기:</b> <a href="https://lifove.github.io/calendar.html" target=_blank>JC의 일정</a>에서 비어 있는 시간을 확인한 뒤, 만나고 싶은 시간을 이메일로 보내 주세요.
+		<br/>
            </p>
 
            <!--<p class="intro">Learn more <a href="#about-us">about us</a>  or <a href="#contact">get in touch</a> if you want to hire us on your next project.</p>-->
@@ -191,43 +223,46 @@
         <div class="row no-bottom-margin">
 
             <section class="col">
-                <h2>Hello</h2>
-		<p>I'm JC (Jaechang Nam, 남재창 in Korean, and 南載昌 in Chinese) and working as an associate professor at the CSEE department, Handong Global University, Korea. I'm operating <a href='https://hguisel.github.io' target=_blank>Intelligent Software Engineering Lab (ISEL)</a> with excellent Handong students.</p>
+                <h2><span class="en-only">Hello</span><span class="ko-only">인사</span></h2>
+		<p class="en-only">I'm JC (Jaechang Nam, 남재창 in Korean, and 南載昌 in Chinese) and working as an associate professor at the CSEE department, Handong Global University, Korea. I'm operating <a href='https://hguisel.github.io' target=_blank>Intelligent Software Engineering Lab (ISEL)</a> with excellent Handong students.</p>
+		<p class="ko-only">안녕하세요. 저는 남재창(JC, Jaechang Nam, 南載昌)입니다. 한동대학교 전산전자공학부 부교수로 일하고 있고, 훌륭한 한동 학생들과 함께 <a href='https://hguisel.github.io' target=_blank>지능형 소프트웨어공학 연구실(ISEL)</a>을 운영하고 있습니다.</p>
 
             </section>
             <section class="col mid">
-                <h2>Research</h2>
-                My research interests include:
+                <h2><span class="en-only">Research</span><span class="ko-only">연구</span></h2>
+                <span class="en-only">My research interests include:</span><span class="ko-only">관심 있는 연구 분야는 다음과 같습니다.</span>
 	<ul>
-                		<li>Software Quality Prediction</li>
-				<li>Transfer Learning in Software Engineering</li>
-                		<li>Mining Software Repository</li>
-                		<li>Empirical Software Engineering</li>
-				<li>Software Engineering in eHealth</li>
+                		<li><span class="en-only">Software Quality Prediction</span><span class="ko-only">소프트웨어 품질 예측</span></li>
+				<li><span class="en-only">Transfer Learning in Software Engineering</span><span class="ko-only">소프트웨어공학에서의 전이 학습</span></li>
+                		<li><span class="en-only">Mining Software Repository</span><span class="ko-only">소프트웨어 저장소 마이닝</span></li>
+                		<li><span class="en-only">Empirical Software Engineering</span><span class="ko-only">실증적 소프트웨어공학</span></li>
+				<li><span class="en-only">Software Engineering in eHealth</span><span class="ko-only">e헬스를 위한 소프트웨어공학</span></li>
 	</ul>
             </section>
 
             <section class="col">
-                <h2>Recent Publication</h2>
+                <h2><span class="en-only">Recent Publication</span><span class="ko-only">최근 논문</span></h2>
 
                 <p>
 			<mark><strong>New</strong></mark>
-			The paper titled 'Pre-trained Models for Bytecode Instructions' and 'EnCus: Customizing Search Space for Automated Program Repair' have been accepted for the 18th IEEE International Conference on Software Testing, Verification and Validation (ICST2025), Short Papers, Vision and Emerging Results track.
+			<span class="en-only">The paper titled 'Pre-trained Models for Bytecode Instructions' and 'EnCus: Customizing Search Space for Automated Program Repair' have been accepted for the 18th IEEE International Conference on Software Testing, Verification and Validation (ICST2025), Short Papers, Vision and Emerging Results track.</span>
+			<span class="ko-only">'Pre-trained Models for Bytecode Instructions'와 'EnCus: Customizing Search Space for Automated Program Repair' 두 편의 논문이 제18회 IEEE 소프트웨어 테스팅·검증·확인 국제학술대회(ICST2025)의 Short Papers, Vision and Emerging Results 트랙에 채택되었습니다.</span>
                 </p>
-                <p><a href="#publications">See</a> complete list of my publications.</p>
+                <p class="en-only"><a href="#publications">See</a> complete list of my publications.</p>
+                <p class="ko-only">전체 논문 목록은 <a href="#publications">여기</a>에서 볼 수 있습니다.</p>
             </section>
         </div>
 
-        <a class="back-to-top" href="#main">Back to Top</a>
+        <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
       <!-- services -->
       <section id="publications" >
 
-            <h1>Publications.</h1>
-                (<a href="https://goo.gl/Om6jzk" target=_NEW>Google scholar citations</a>)
-		<h2>Peer-reviewed Papers/Posters</h2>
+            <h1><span class="en-only">Publications.</span><span class="ko-only">논문</span></h1>
+                (<a href="https://goo.gl/Om6jzk" target=_NEW><span class="en-only">Google scholar citations</span><span class="ko-only">구글 스칼라 인용</span></a>)
+		<h2><span class="en-only">Peer-reviewed Papers/Posters</span><span class="ko-only">심사를 거친 논문/포스터</span></h2>
 			<ul>
 				<li><mark><strong>New</strong></mark>
 				    Donggyu Kim, Taemin Kim, Ji-ho Shin, Song Wang, Heeyoul Choi and Jaechang Nam,
@@ -292,7 +327,7 @@
 				
 			</ul>
 	      
-	<h3>Domestic publications written in Korean</h3>
+	<h3><span class="en-only">Domestic publications written in Korean</span><span class="ko-only">국내 논문 (한국어)</span></h3>
 	    <ul>
 			<li><mark><strong>New</strong></mark> Shinyeob Kang, Jikwang Lee, Hyeokmin Kwon, and Jaechang Nam,
 				<b>A Survey on Leveraging Code Graphs for LLM-based Automated Program Repair</b>
@@ -434,53 +469,58 @@ Changes in Open-source Software Projects</b>,
 				
 		</ul>
 	      
-	<h2>Technical/Project Report</h2>
+	<h2><span class="en-only">Technical/Project Report</span><span class="ko-only">기술/프로젝트 보고서</span></h2>
 			<ul>
 				<li>Jaechang Nam, <b>Survey on Software Defect Prediction</b>, HKUST PhD Qualifying Examination, July 3, 2014. [<a href=files/PQE_Survey_JC.pdf target=_NEW>PDF</a>] [<a href=http://www.slideshare.net/lifove/survey-on-software-defect-prediction-36860569 target=_NEW>Slide</a>]</li>
 				<li>Daniel Dietsch, Andreas Podelski, Jaechang Nam, Pantelis M. Papadopoulos, and Martin Schäf, <b>Monitoring Student Activity in Collaborative Software Development</b>, arXiv:1305.0787 [cs.CY], 2013. [<a href=http://arxiv.org/abs/1305.0787 target=_NEW>PDF</a>]</li>
 				<li>Jaechang Nam and Ning Chen, <b>Mining Crash Fix Patterns</b>, arXiv:1311.1895 [cs.SE], 2013. [<a href=http://arxiv.org/abs/1311.1895 target=_NEW>PDF</a>]</li>
 			</ul>
-	<h2>Dissertation</h2>
+	<h2><span class="en-only">Dissertation</span><span class="ko-only">학위 논문</span></h2>
 			<ul>
 				<li>Jaechang Nam, <i><b>Software Defect Prediction on Unlabeled Datasets</b></i>, PhD Thesis, 2015. [<a href=http://lbezone.ust.hk/bib/b1514544 target=_NEW>PDF</a>] [<a href=http://www.slideshare.net/hunkim/software-defect-prediction-on-unlabeled-datasets target=_NEW>Slide</a>]</li>
 				<li>Jaechang Nam, <i><b>Component Reusability Analysis for Exchanging Electronic Health Records</b></i>, Master's Thesis, 2009. [<a href=https://shar.es/1ElAVl target=_NEW>PDF</a>]</li>
 			</ul>
 
-            <a class="back-to-top" href="#main">Back to Top</a>
+            <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
       <!-- Essays -->
       <section id="essays">
 
-            <h1>Essays</h1>
+            <h1><span class="en-only">Essays</span><span class="ko-only">에세이</span></h1>
 	<!-- The list comes from essays/essays.js. Add new essays there, not here. -->
 	<div id="essay-list">
 		<noscript><p><a href="essays/index.html">See all essays</a></p></noscript>
 	</div>
 	<script src="essays/essays.js"></script>
-            <a class="back-to-top" href="#main">Back to Top</a>
+            <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
       <!-- Education -->
       <section id="education">
 
-            <h1>Education</h1>
-	<ul>
+            <h1><span class="en-only">Education</span><span class="ko-only">학력</span></h1>
+	<ul class="en-only">
 		<li>2009 ~ 2015 : <a href="http://www.cse.ust.hk/" target=_NEW>The Hong Kong University of Science and Technology</a>, Hong Kong - PhD in Computer Science and Engineering
 		<li>2007 ~ 2009 : <a href="http://www.bth.se">Blekinge Institute of Technology</a>, Sweden - Master of Science (MSc) in Computer Science </li>
 		<li>1998 ~ 2002 : <a href="http://www.handong.edu">Handong Global University</a>, Korea - Bachelor of Management / Engineering in  Computer Science </li>
 	</ul>
-            <a class="back-to-top" href="#main">Back to Top</a>
+	<ul class="ko-only">
+		<li>2009 ~ 2015 : <a href="http://www.cse.ust.hk/" target=_NEW>홍콩과학기술대학교(HKUST)</a>, 홍콩 - 컴퓨터과학 및 공학 박사</li>
+		<li>2007 ~ 2009 : <a href="http://www.bth.se">블레킹에 공과대학교(Blekinge Institute of Technology)</a>, 스웨덴 - 컴퓨터과학 석사(MSc)</li>
+		<li>1998 ~ 2002 : <a href="http://www.handong.edu">한동대학교</a>, 한국 - 경영학·전산 학사</li>
+	</ul>
+            <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
       <!-- Work Experience -->
       <section id="work">
 
-            <h1>Work Experience</h1>
-            	<ul>
+            <h1><span class="en-only">Work Experience</span><span class="ko-only">경력</span></h1>
+            	<ul class="en-only">
 				<li>Research Assistant Professor</a> @<a  href="https://ecse.postech.ac.kr/" target=_NEW>Computer Science and Engineering</a> at <a href="http://www.postech.ac.kr/eng/" target=_NEW>POSTECH (Pohang University of Science and Technology)</a>, Korea, Oct. 2017 ~ Feb. 2018.</li>
 				<li><a href="https://www.cs.purdue.edu/homes/lintan/students.html" target=_NEW>Postdoctoral Fellow</a> @<a  href="http://www.ece.uwaterloo.ca/" target=_NEW>Electrical and Computer Engineering</a> at <a href="http://uwaterloo.ca" target=_NEW>University of Waterloo</a>, ON, Canada, Sep. 2015 ~ Sep. 2017.</li>
             			<li><!--<a href="https://iist.unu.edu/people/jcnam" target=_NEW>-->Fellow<!--</a>--> @<!--<a  href="http://iist.unu.edu/" target=_NEW>-->International Institute for Software Technology<!--</a>--> at United Nations University, Macau, Jun. 2012 ~ Aug. 2013.</li>
@@ -495,15 +535,30 @@ Changes in Open-source Software Projects</b>,
 			<li>Head of Computer Center (Second lieutenant) @The 16th Supply Battalion in R.O.K. Army, Sep. 2002 ~ Sep. 2003.</li>
 			<li>Research Assistant @GIS institute at Handong Global University, Korea, Jun. 1999 ~ Dec. 2001.</li>
 	</ul>
-            <a class="back-to-top" href="#main">Back to Top</a>
+	<ul class="ko-only">
+			<li>연구조교수 @ <a href="https://ecse.postech.ac.kr/" target=_NEW>컴퓨터공학과</a>, <a href="http://www.postech.ac.kr/" target=_NEW>포항공과대학교(POSTECH)</a>, 한국, 2017년 10월 ~ 2018년 2월</li>
+			<li><a href="https://www.cs.purdue.edu/homes/lintan/students.html" target=_NEW>박사후연구원</a> @ <a href="http://www.ece.uwaterloo.ca/" target=_NEW>전기·컴퓨터공학과</a>, <a href="http://uwaterloo.ca" target=_NEW>워털루대학교</a>, 캐나다 온타리오, 2015년 9월 ~ 2017년 9월</li>
+			<li>펠로 @ 유엔대학교 국제소프트웨어기술연구소(UNU-IIST), 마카오, 2012년 6월 ~ 2013년 8월</li>
+			<li>강사 @ <a href=http://www.yust.edu/ target=_NEW>연변과학기술대학교</a>, 중국, 과목: 소프트웨어공학, 2012년 여름</li>
+			<li>인턴 @ <a href="http://www.st.cs.uni-saarland.de" target=_NEW>소프트웨어공학 연구실(Software Engineering Chair)</a>, 자를란트대학교, 독일, 2010년 6월 ~ 8월</li>
+			<li>조교 @ <a href=http://www.cse.ust.hk target=_NEW>컴퓨터과학 및 공학과</a>, <a href=http://www.ust.hk target=_NEW>홍콩과학기술대학교(HKUST)</a>
+				<br>COMP3111/H: Introduction to Software Engineering (2010 봄: 실습, 2011 봄: 실습, 2012 봄: 프로젝트 마스터, 2013 가을: 튜토리얼과 실습, 2014 봄: 프로젝트 마스터)
+				<br>COMP1022P: Introduction to Computing with Java (2011 가을)
+			</li>
+			<li>프리랜서 소프트웨어 엔지니어, 한국, 2005년 10월 ~ 2007년 6월</li>
+			<li>프로그램 작성장교 (중위) @ 육군 제2군수지원사령부, 2003년 10월 ~ 2005년 6월</li>
+			<li>전산실장 (소위) @ 육군 제16보급대대, 2002년 9월 ~ 2003년 9월</li>
+			<li>연구보조원 @ 한동대학교 GIS 연구소, 한국, 1999년 6월 ~ 2001년 12월</li>
+	</ul>
+            <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
        <!-- Service -->
       <section id="service">
 
-            <h1>Academic Service</h1>
-            <h2>Journal</h2>
+            <h1><span class="en-only">Academic Service</span><span class="ko-only">학술 활동</span></h1>
+            <h2><span class="en-only">Journal</span><span class="ko-only">학술지</span></h2>
             	<ul>
                 <li><a href="http://www.computer.org/web/tse" target=_NEW>IEEE Transactions on Software Engineering</a>, 2015 ~ 2022, Reviewer</li>
           	<li><a href="http://tosem.acm.org/" target=_NEW>ACM Transactions on Software Engineering and Methodology</a>, 2017, 2019, 2020 Reviewer</li>
@@ -514,7 +569,7 @@ Changes in Open-source Software Projects</b>,
           	<li><a href="http://www.springer.com/computer/swe/journal/11219" target=_NEW>Software Quality Journal (Springer)</a>, 2016, Reviewer</li>
           	<li><a href="http://onlinelibrary.wiley.com/journal/10.1002/(ISSN)2047-7481" target=_NEW>Journal of Software: Evolution and Process (Wiley)</a>, 2016, 2019, Reviewer</li>
           	</ul>
-        <h2>Conference/Workshop</h2>
+        <h2><span class="en-only">Conference/Workshop</span><span class="ko-only">학술대회/워크숍</span></h2>
           <ul>
             <li><a href="https://conf.researchr.org/home/apsec-2022/" target=_NEW>The 29th Asia-Pacific Software Engineering Conference (APSEC 2022)</a>, PC member</li>
 	    <li><a href="https://conf.researchr.org/home/ase-2021" target=_NEW>The 36th IEEE/ACM International Conference on Automated Software Engineering (ASE 2021)</a>, PC member</li>
@@ -535,20 +590,20 @@ Changes in Open-source Software Projects</b>,
             <li><a href="http://esec-fse.inf.ethz.ch/" target=_NEW>European Software Engineering Conference and the ACM SIGSOFT Symposium on the Foundations of Software Engineering (ESEC/FSE 2013)</a>, Subreviewer</li>
             <li><a href="http://isoft.acm.org/isec2013/" target=_NEW>The 6th India Software Engineering Conference (ISEC 2013)</a>, Subreviewer</li>
           </ul>
-        <h2>Invited Talk</h2>
+        <h2><span class="en-only">Invited Talk</span><span class="ko-only">초청 강연</span></h2>
           <ul>
             <li>Software Defect Prediction: Trends and Challenges, <a href="http://msrsummit2017.se-naist.jp/" target=_NEW>MSR Asia Summit</a>, Tokyo, Japan, March 2017.</li>
           </ul>
 
-        <a class="back-to-top" href="#main">Back to Top</a>
+        <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
       <!-- Applicaions -->
       <section id="applications">
 
-            <h1>Applications</h1>
-            		<ul>
+            <h1><span class="en-only">Applications</span><span class="ko-only">애플리케이션</span></h1>
+            		<ul class="en-only">
 			<li><a href="https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible" target=_NEW>Lifove Bible Android App</a>, 2010 & <a href="https://lifovebible.github.io/web" target=_NEW>Lifove Bible Web App for all devices</a>, 2026.
 				
 
@@ -561,28 +616,38 @@ Changes in Open-source Software Projects</b>,
 			<li>Cyber Image Information System for KICT (Web-based Satellite Image Trading Market, prototype), 2001.</li>
 			<li>GIS815 Cyber Research Community</a> (Web-based Research Community, not available), 1999.</li>
 		</ul>
-            <a class="back-to-top" href="#main">Back to Top</a>
+		<ul class="ko-only">
+			<li><a href="https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible" target=_NEW>Lifove Bible 안드로이드 앱</a>, 2010 & <a href="https://lifovebible.github.io/web" target=_NEW>모든 기기에서 쓰는 Lifove Bible 웹 앱</a>, 2026.</li>
+			<li><a href="http://www.bbbbtc.or.kr/nes/" target=_NEW>NLTC 평가 시스템</a> (교육 정보 시스템), 2006.</li>
+			<li>기사 아카이브(캐시) 서버 (평양과학기술대학교용), 2006.</li>
+			<li>군 차량 보험 관리 시스템 (비공개), 2004.</li>
+			<li>작전 지도 정보 시스템 (제2군수지원사령부의 웹(SVG) 기반 지도 애플리케이션, 비밀), 2003.</li>
+			<li>EDWGIS (환경 데이터 웹 GIS 시스템, 지금은 운영하지 않음), 2001.</li>
+			<li>한국건설기술연구원(KICT) 사이버 영상 정보 시스템 (위성 영상을 사고파는 웹 기반 온라인 쇼핑몰, 시제품), 2001.</li>
+			<li>GIS815 사이버 연구 커뮤니티 (웹 기반 연구 커뮤니티, 지금은 운영하지 않음), 1999.</li>
+		</ul>
+            <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
       <!-- Others -->
       <section id="others">
 
-      <h1>Others</h1>
+      <h1><span class="en-only">Others</span><span class="ko-only">기타</span></h1>
       <!--<h2>Family</h2>-->
       	<ul>
-		<li><a href="http://lifove.tistory.com/4" target=_NEW>Korean Blog (Tistory) for graduate students</a><a href=ht target=_NEW>.</a></li>
-    <li> Calendar </br>
+		<li><a href="http://lifove.tistory.com/4" target=_NEW><span class="en-only">Korean Blog (Tistory) for graduate students</span><span class="ko-only">대학원생을 위한 블로그 (Tistory)</span></a><a href=ht target=_NEW>.</a></li>
+    <li> <span class="en-only">Calendar</span><span class="ko-only">일정</span> </br>
       <iframe src="https://calendar.google.com/calendar/embed?title=JC%27s%20Calendar&amp;mode=WEEK&amp;height=600&amp;wkst=1&amp;hl=en&amp;bgcolor=%23FFFFFF&amp;src=jcnam%40handong.edu&amp;color=%231B887A&amp;ctz=Asia%2FSeoul" style="border-width:0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
     </li>
 	</ul>
-      <h2>Visited Countries</h2>
+      <h2><span class="en-only">Visited Countries</span><span class="ko-only">다녀온 나라</span></h2>
       	<div id='travel'></div>
 	<div id='ref'>
 		<a href="http://code.google.com/apis/chart/interactive/docs/gallery/geochart.html" target=_NEW>Google Geo Chart</a>
 	</div>
 
-            <a class="back-to-top" href="#main">Back to Top</a>
+            <a class="back-to-top" href="#main"><span class="en-only">Back to Top</span><span class="ko-only">맨 위로</span></a>
 
       </section>
 
@@ -593,14 +658,14 @@ Changes in Open-source Software Projects</b>,
 <footer>
     <div class="footer-content">
         <ul class="footer-menu">
-            <li><a href="#main">Home</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#essays">Essays</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#work">Work Experience</a></li>
-            <li><a href="#service">Service</a></li>
-            <li><a href="#applications">Applications</a></li>
-               <li><a href="#others">Others</a></li>
+            <li><a href="#main"><span class="en-only">Home</span><span class="ko-only">홈</span></a></li>
+            <li><a href="#publications"><span class="en-only">Publications</span><span class="ko-only">논문</span></a></li>
+            <li><a href="#essays"><span class="en-only">Essays</span><span class="ko-only">에세이</span></a></li>
+            <li><a href="#education"><span class="en-only">Education</span><span class="ko-only">학력</span></a></li>
+            <li><a href="#work"><span class="en-only">Work Experience</span><span class="ko-only">경력</span></a></li>
+            <li><a href="#service"><span class="en-only">Service</span><span class="ko-only">학술 활동</span></a></li>
+            <li><a href="#applications"><span class="en-only">Applications</span><span class="ko-only">애플리케이션</span></a></li>
+               <li><a href="#others"><span class="en-only">Others</span><span class="ko-only">기타</span></a></li>
             <!-- <li class="rss-feed"><a href="#">RSS Feed</a></li> -->
         </ul>
 

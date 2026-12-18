@@ -12,6 +12,7 @@
  *  title    { ko: '...', en: '...' }   leave out a language that doesn't exist
  *  files    { ko: 'x.html', en: 'x-en.html' }   paths relative to essays/
  *  summary  one English sentence for the lists
+ *  summaryKo  the same in Korean, for the home page in Korean (optional)
  */
 var ESSAYS = [
     {
@@ -22,6 +23,7 @@ var ESSAYS = [
             en: 'The Computer Science Professor Who Can’t Write Python: From Coding Education to Computer Science Education in the Age of AI'
         },
         files: { ko: 'coding-education.html', en: 'coding-education-en.html' },
+        summaryKo: 'AI가 코드를 쓰는 시대, 프로그래밍 교육은 문법에서 소통과 공학과 컴퓨터과학으로 초점을 옮겨야 한다.',
         summary: 'A computer science professor whose programming mother tongue is Java argues that, now that AI writes the code, programming education should shift from syntax to communication, engineering, and computer science fundamentals.'
     },
     {
@@ -32,6 +34,7 @@ var ESSAYS = [
             en: 'Talking to Computers in Plain Korean, Revisited: A Humanities Student Who Coded Like Writing Letters Now Builds Programs by Talking'
         },
         files: { ko: 'prose-coding.html', en: 'prose-coding-en.html' },
+        summaryKo: '편지 쓰듯 코딩하던 문과생이, AI와 대화하며 다시 밤새워 프로그램을 짓게 되기까지. 그리고 말이 곧 실행되는 자연어 컴파일러의 미래.',
         summary: 'A former humanities student who once wrote code like writing letters now builds programs by talking with AI, and looks ahead to natural language compilers that turn words directly into running software.'
     },
     {
@@ -42,6 +45,7 @@ var ESSAYS = [
             en: 'The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI'
         },
         files: { ko: 'natural-language-compiler.html', en: 'natural-language-compiler-en.html' },
+        summaryKo: 'C로 C를 만들던 것처럼, AI로 AI를 만든다. 프로그래밍 추상화의 역사 위에서 본 자연어 컴파일러로서의 LLM.',
         summary: 'An essay that places LLMs on the long ladder of programming abstraction, as natural language compilers, and revisits Thompson’s “Reflections on Trusting Trust” now that AI helps build AI.'
     }
 ];
@@ -93,11 +97,25 @@ var ESSAYS = [
             '<br/>' + esc(e.summary) + '</li>';
     }
 
+    // Home page in Korean: Korean title and summary, Korean date.
+    function itemKo(e) {
+        var title = e.title.ko || e.title.en;
+        return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
+            '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + '. ' + langLinks(e) +
+            '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
+    }
+    // The home page puts lang-ko or lang-en on <html> (see index.html and js/lang.js).
+    function homeLang() {
+        return /(^|\s)lang-ko(\s|$)/.test(document.documentElement.className) ? 'ko' : 'en';
+    }
+
     // Home page: <div id="essay-list"></div>
     function renderHome(el) {
+        var ko = homeLang() === 'ko';
         var shown = ESSAYS.slice(0, HOME_LIMIT);
-        var html = '<ul>' + shown.map(item).join('') + '</ul>';
-        html += '<p><a href="' + base + 'index.html">All essays (' + ESSAYS.length + ') &rarr;</a></p>';
+        var html = '<ul>' + shown.map(ko ? itemKo : item).join('') + '</ul>';
+        html += '<p><a href="' + base + 'index.html">' + (ko ? '모든 에세이 보기' : 'All essays') +
+            ' (' + ESSAYS.length + ') &rarr;</a></p>';
         el.innerHTML = html;
     }
 
@@ -137,7 +155,10 @@ var ESSAYS = [
 
     function run() {
         var home = document.getElementById('essay-list');
-        if (home) renderHome(home);
+        if (home) {
+            renderHome(home);
+            document.addEventListener('langchange', function () { renderHome(home); });
+        }
         var archive = document.getElementById('essay-archive');
         if (archive) renderArchive(archive);
         var mores = document.querySelectorAll('.more-essays');

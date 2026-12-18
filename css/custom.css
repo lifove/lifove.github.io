@@ -33,3 +33,10 @@ strong, b {
     p.intro { font-size: 18px; }
     p.tiny { font-size: 14px; }
 }
+
+/* Language: the <head> script puts lang-ko or lang-en on <html>.
+   Without JavaScript, English shows. */
+html:not(.lang-ko) .ko-only,
+html.lang-ko .en-only {
+    display: none !important;
+}
