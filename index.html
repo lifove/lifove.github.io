@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/style.css?v=2" type="text/css" media="screen" />
     <link rel="stylesheet" href="css/nivo-slider.css" type="text/css" />
     <link rel="stylesheet" href="css/jquery.fancybox-1.3.4.css" type="text/css" />
-    <link rel="stylesheet" href="css/custom.css?v=20261218d" type="text/css" />
+    <link rel="stylesheet" href="css/custom.css?v=20261218e" type="text/css" />
 
     <!--[if lt IE 9]>
 	    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
@@ -40,7 +40,7 @@
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.6/jquery.min.js"></script>
     <script>window.jQuery || document.write('<script src="js/jquery-1.6.1.min.js"><\/script>')</script>
 
-    <script src="js/jquery.smoothscroll.js"></script>
+    <script src="js/jquery.smoothscroll.js?v=20261218"></script>
     <script src="js/jquery.nivo.slider.pack.js"></script>
     <script src="js/jquery.easing-1.3.pack.js"></script>
     <script src="js/jquery.fancybox-1.3.4.pack.js"></script>
@@ -205,18 +205,27 @@
 
             <div id="slider" class="nivoSlider">
                 <img src="img/ISEL.png" width="383" height="198" alt="" />
-               <img src="img/ASE2015.jpg" width="383" height="198" alt="" title="#fse2015" />
-		<img src="img/clami.png" width="383" height="198" alt="" title="#defectprediction" />
-		<img src="img/HDP.png" width="383" height="198" alt="" title="#HDP" />
+                <img src="img/arxiv26-dare.png" width="383" height="198" alt="Overview of DARE" title="#arxiv26-dare" />
+                <img src="img/zenodo26-aqe.png" width="383" height="198" alt="Evaluating traditional software and AI agents" title="#zenodo26-aqe" />
+                <img src="img/arxiv26-code-hallucination.png" width="383" height="198" alt="Taxonomy of code hallucinations" title="#arxiv26-code-hallucination" />
+                <img src="img/icst25-bytebert.png" width="383" height="198" alt="Overview of byteT5 and byteBERT" title="#icst25-bytebert" />
+                <img src="img/icst25-encus.png" width="383" height="198" alt="Overview of EnCus" title="#icst25-encus" />
             </div>
 
-            <div id="fse2015" class="nivo-html-caption">
-                <strong>Visit</strong> <a href="https://conf.researchr.org/home/ase-2022" target=_NEW>ASE 2022</a>!
+            <div id="arxiv26-dare" class="nivo-html-caption">
+                <span class="en-only"><a href="https://doi.org/10.48550/arXiv.2611.05797" target=_blank>DARE</a>: difficulty analysis for repair enhancement</span><span class="ko-only"><a href="https://doi.org/10.48550/arXiv.2611.05797" target=_blank>DARE</a>: 난이도 분석으로 높이는 자동 프로그램 수정</span>
             </div>
-<div id="HDP" class="nivo-html-caption">                Heterogeneous Defect Prediction (HDP) has been accepted for <a href="http://esec-fse15.dei.polimi.it/index.html" target=_NEW>ESEC/FSE2015</a>!
+            <div id="zenodo26-aqe" class="nivo-html-caption">
+                <span class="en-only"><a href="https://doi.org/10.5281/zenodo.23991550" target=_blank>Agent Quality Engineering</a>: evaluating AI agents</span><span class="ko-only"><a href="https://doi.org/10.5281/zenodo.23991550" target=_blank>Agent Quality Engineering</a>: AI 에이전트 평가</span>
             </div>
-             <div id="defectprediction" class="nivo-html-caption">
-                "CLAMI: Defect Prediction on Unlabeled Datasets" has been accepted for <a href="http://ase2015.unl.edu/" target=_NEW>ASE2015</a>!
+            <div id="arxiv26-code-hallucination" class="nivo-html-caption">
+                <span class="en-only"><a href="https://doi.org/10.48550/arXiv.2504.20799" target=_blank>Code LLM hallucinations</a>: taxonomy and survey</span><span class="ko-only"><a href="https://doi.org/10.48550/arXiv.2504.20799" target=_blank>코드 LLM 환각</a>: 분류 체계와 연구 동향</span>
+            </div>
+            <div id="icst25-bytebert" class="nivo-html-caption">
+                <span class="en-only"><a href="files/icst25-bytebert-preprint.pdf" target=_blank>byteT5 &amp; byteBERT</a>: pre-trained models for Java bytecode</span><span class="ko-only"><a href="files/icst25-bytebert-preprint.pdf" target=_blank>byteT5 &amp; byteBERT</a>: 바이트코드 사전 학습 모델</span>
+            </div>
+            <div id="icst25-encus" class="nivo-html-caption">
+                <span class="en-only"><a href="files/icst25-encus-preprint.pdf" target=_blank>EnCus</a>: customized search space for program repair</span><span class="ko-only"><a href="files/icst25-encus-preprint.pdf" target=_blank>EnCus</a>: 자동 프로그램 수정의 탐색 공간 맞춤화</span>
             </div>
         </div>
         <div class="row no-bottom-margin">
@@ -260,6 +269,24 @@
 
             <h1><span class="en-only">Publications.</span><span class="ko-only">논문</span></h1>
                 (<a href="https://goo.gl/Om6jzk" target=_NEW><span class="en-only">Google scholar citations</span><span class="ko-only">구글 스칼라 인용</span></a>)
+		<h2><span class="en-only">Under Review</span><span class="ko-only">심사 중인 논문</span></h2>
+			<ul>
+				<li><mark><strong>New</strong></mark>
+				    Jikwang Lee, Seungwook Jung, and Jaechang Nam,
+				    <b><a href=https://doi.org/10.48550/arXiv.2611.05797 target=_blank>DARE: Difficulty Analysis for Repair Enhancement</a></b>,
+				    arXiv preprint arXiv:2611.05797 (2026). [<a href=https://doi.org/10.48550/arXiv.2611.05797 target=_blank>https://doi.org/10.48550/arXiv.2611.05797</a>]
+				</li>
+				<li><mark><strong>New</strong></mark>
+				    Jaechang Nam, Jihyoun Park, and Minha Kwon,
+				    <b><a href=https://doi.org/10.5281/zenodo.23991550 target=_blank>Towards Agent Quality Engineering</a></b>,
+				    Zenodo preprint zenodo.23991550 (2026). [<a href=https://doi.org/10.5281/zenodo.23991550 target=_blank>https://doi.org/10.5281/zenodo.23991550</a>]
+				</li>
+				<li><mark><strong>New</strong></mark>
+				    Yunseo Lee, John Youngeun Song, Dongsun Kim, Jindae Kim, Mijung Kim, and Jaechang Nam,
+				    <b><a href=https://doi.org/10.48550/arXiv.2504.20799 target=_blank>Hallucination by Code Generation LLMs: Taxonomy, Benchmarks, Mitigation, and Challenges</a></b>,
+				    arXiv preprint arXiv:2504.20799 (2026). [<a href=https://doi.org/10.48550/arXiv.2504.20799 target=_blank>https://doi.org/10.48550/arXiv.2504.20799</a>]
+				</li>
+			</ul>
 		<h2><span class="en-only">Peer-reviewed Papers/Posters</span><span class="ko-only">심사를 거친 논문/포스터</span></h2>
 			<ul>
 				<li><mark><strong>New</strong></mark>

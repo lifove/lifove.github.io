@@ -145,3 +145,8 @@ header nav {
         line-height: 32px;
     }
 }
+
+/* Slider captions: one short line, so they cover less of the slide picture. */
+.slider-wrapper .nivo-caption p {
+    line-height: 18px;
+}

@@ -14,12 +14,23 @@ $(document).ready(function() {
     && (location.hostname == this.hostname || !this.hostname)
     && this.hash.replace(/#/,'') ) {
       var $target = $(this.hash), target = this.hash;
-      if (target) {
-        var targetOffset = $target.offset().top;
+      if (target && $target.length) {
         $(this).click(function(event) {
           event.preventDefault();
+          // #main ("Back to Top" and "Home") means the very top of the page.
+          // On phones the menu sits above #main, so #main's own position
+          // would leave the top of the page hidden under the menu.
+          var toTop = target === '#main';
+          // Measure when clicked: images and the essay list load after
+          // the page is ready and move the sections down.
+          var targetOffset = toTop ? 0 : $target.offset().top;
           $(scrollElem).animate({scrollTop: targetOffset}, 400, function() {
-            location.hash = target;
+            if (toTop && window.history && history.replaceState) {
+              // Setting location.hash would jump back down to #main.
+              history.replaceState(null, '', location.pathname + location.search);
+            } else {
+              location.hash = target;
+            }
           });
         });
       }
