@@ -24,7 +24,7 @@
 
     <article>
         <h1>왜 그것이 생겨났는가: AI와 함께 진행하는 데이터베이스 토크쇼 수업</h1>
-        <div class="meta">2026년 12월 (초안) · Jaechang Nam</div>
+        <div class="meta">2026년 12월 18일 · Jaechang Nam</div>
 
         <h2>들어가며: 정규화를 외우는 학생들</h2>
         <p>다음 학기에 데이터베이스 수업을 맡는다. 오랜만이다. 학교에 처음 부임한 초창기, 2018년 무렵에 두 해 정도 이 과목을 가르친 뒤로 다른 수업들을 맡아 왔다. 그사이 데이터베이스의 세상도 꽤 달라졌다. 클라우드 위의 데이터베이스가 당연해졌고, AI를 위한 벡터 데이터베이스라는 말도 흔해졌다. 그리고 무엇보다, 학생들 곁에 언제든 물어볼 수 있는 AI가 생겼다. 같은 과목을 다시 가르치게 되니, 그때의 교실이 자연스럽게 떠오른다.</p>
@@ -44,8 +44,8 @@
         <p>데이터베이스 B0를 받은 사람이 데이터베이스를 가르친다는 것은 조금 우스운 이야기일지도 모른다. 그런데 정작 나는 데이터베이스가 쉬운 과목이라고 생각한다. 요즘 나는 학교에서 소프트웨어공학, 프로그래밍언어론, 자바 프로그래밍, 그리고 2학년에서 웹 프론트엔드를 다루는 프로그래밍 스튜디오를 가르친다. 이 과목들과 견주어 보아도, 내용 자체로 가장 쉬운 과목을 꼽으라면 단연 데이터베이스다. 데이터를 잘 나누고, 쿼리를 잘 쓰고, 그것을 시스템에서 잘 쓰는 것. 실무에서는 이것이 거의 전부다. 그리고 실제 서비스를 운영하다 보면 결국 가장 중요한 문제로 맞닥뜨리는 것이 성능, 곧 최적화다. 이것도 나는 데이터베이스 이론을 배우기 전에 몸으로 먼저 익혔다. 내가 겪은 최적화 가운데 가장 효과가 컸던 것은 인덱스였고, 그다음은 스토어드 프로시저였다. 인덱스를 제대로 거는 것만으로 데이터베이스가 얼마나 빨라질 수 있는지, 처리할 일이 많을 때 스토어드 프로시저로 데이터베이스 안에서 한 번에 처리하게 하면 얼마나 큰 도움이 되는지를 시스템을 만들며 직접 겪었다. 그래서 이론의 장마다 신이 나서 꺼내 놓을 이야기가 있다. 토크쇼라는 형식을 떠올린 것도 어쩌면 그 때문이다. 이야기할 거리가 많은 과목이기 때문이다.</p>
 
         <h2>지식에는 태어난 이유가 있다</h2>
-        <p>컴퓨터공학의 지식은 대부분 누군가의 불편에서 태어났다. 관계형 데이터베이스는 데이터가 저장된 방식이 바뀔 때마다 프로그램을 고쳐야 했던 불편에서 출발했다. 1970년 Edgar F. Codd는 사용자가 데이터가 기계 안에 어떻게 놓여 있는지 몰라도 되어야 한다고 썼다<sup><a href="#ref-1">[1]</a></sup>. SQL이 "어떻게 찾아라"가 아니라 "무엇을 원한다"를 적는 선언적 언어가 된 것도 같은 생각의 연장이다<sup><a href="#ref-2">[2]</a></sup>. B-트리는 디스크가 메모리보다 수만 배 느리다는 물리적 사실에서 나왔고, 트랜잭션은 은행 계좌에서 돈이 빠져나갔는데 상대 계좌에는 들어가지 않는 일을 막으려는 데서 나왔다<sup><a href="#ref-3">[3]</a></sup>.</p>
-        <p>이 이유들을 알면 세 가지가 달라진다. 첫째, 지식이 서로 이어진다. 인덱스와 버퍼와 로그가 모두 "디스크는 느리다"는 하나의 사실에서 갈라져 나왔다는 것을 알면, 따로 외우던 장들이 한 줄기로 묶인다. 둘째, 지식을 다른 곳에 옮겨 쓸 수 있다. 트랜잭션의 원리를 이해한 학생은 분산 시스템에서도, 파일을 저장하는 앱에서도, 같은 문제가 모양만 바꿔 나타나는 것을 알아본다. 학습 과학에서도 원리를 이해한 지식이 새로운 상황으로 옮겨 가기 쉽다는 것은 오래된 결론이다<sup><a href="#ref-4">[4]</a></sup>. 셋째, 지식을 새로 만들 수 있다. 기존 지식이 어떤 가정 위에 서 있는지 아는 사람만이, 그 가정이 무너진 곳에서 다음 지식을 만든다. 2000년대에 NoSQL이 나온 것도, 하나의 컴퓨터에 담기던 데이터가 수천 대의 컴퓨터로 흩어지면서 관계형 데이터베이스의 가정 일부가 흔들렸기 때문이다.</p>
+        <p>컴퓨터공학의 지식은 대부분 누군가의 불편에서 태어났다. 관계형 데이터베이스는 데이터가 저장된 방식이 바뀔 때마다 프로그램을 고쳐야 했던 불편에서 출발했다. 1970년 Edgar F. Codd는 사용자가 데이터가 기계 안에 어떻게 놓여 있는지 몰라도 되어야 한다고 썼다<sup><a href="#ref-1">[1]</a></sup>. SQL이 "어떻게 찾아라"가 아니라 "무엇을 원한다"를 적는 선언적 언어가 된 것도 같은 생각의 연장이다<sup><a href="#ref-2">[2]</a></sup>. B-트리는 디스크가 메모리보다 수만 배 느리다는 물리적 사실에서 나왔고<a href="#ref-3">[3]</a>, 트랜잭션은 은행 계좌에서 돈이 빠져나갔는데 상대 계좌에는 들어가지 않는 일을 막으려는 데서 나왔다<sup><a href="#ref-4">[4]</a></sup>.</p>
+        <p>이 이유들을 알면 세 가지가 달라진다. 첫째, 지식이 서로 이어진다. 인덱스와 버퍼와 로그가 모두 "디스크는 느리다"는 하나의 사실에서 갈라져 나왔다는 것을 알면, 따로 외우던 장들이 한 줄기로 묶인다. 둘째, 지식을 다른 곳에 옮겨 쓸 수 있다. 트랜잭션의 원리를 이해한 학생은 분산 시스템에서도, 파일을 저장하는 앱에서도, 같은 문제가 모양만 바꿔 나타나는 것을 알아본다. 학습 과학에서도 원리를 이해한 지식이 새로운 상황으로 옮겨 가기 쉽다는 것은 오래된 결론이다<sup><a href="#ref-5">[5]</a></sup>. 셋째, 지식을 새로 만들 수 있다. 기존 지식이 어떤 가정 위에 서 있는지 아는 사람만이, 그 가정이 무너진 곳에서 다음 지식을 만든다. 2000년대에 NoSQL이 나온 것도, 하나의 컴퓨터에 담기던 데이터가 수천 대의 컴퓨터로 흩어지면서 관계형 데이터베이스의 가정 일부가 흔들렸기 때문이다.</p>
         <p>나는 공학자라서 이것을 공학의 이야기로 한다. 그러나 이것이 공학에만 해당하는 이야기는 아니라고 생각한다. 법을 배우는 학생에게 조문보다 그 조문이 생겨난 사건이 더 많은 것을 가르치고, 수학을 배우는 학생에게 정리보다 그 정리가 풀려던 문제가 더 오래 남는다. 다만 공학은 이 사실이 유난히 잘 드러나는 분야다. 공학의 지식은 처음부터 문제를 풀려고 만들어졌고, 그 문제를 알면 지식의 모양이 왜 그런지 거의 그대로 보이기 때문이다.</p>
 
         <h2>그런데 왜 우리는 이유를 가르치지 않는가</h2>
@@ -54,7 +54,7 @@
         <p>그러나 나는 이 계산이 틀렸다고 생각한다. 이유를 아는 것은 지식을 하나 더 얹는 일이 아니라, 흩어진 지식을 묶어 오히려 짐을 줄이는 일이기 때문이다. 정규형 네 개의 정의를 외우는 것보다 "중복은 어긋남을 낳는다"는 한 문장을 이해하는 것이 가볍다.</p>
         <p>이유를 가르치기 어려운 까닭이 하나 더 있다. 처음 배우는 학생에게 "왜"는 떠올리기 어려운 질문이다. 처음 보는 것 앞에서 사람은 "이게 왜 필요하지?"보다 "도대체 이게 뭐지?"를 먼저 묻는다. 무엇인지 알아야 왜 필요한지도 생각할 수 있다. 정규화가 무엇인지 모르는 학생에게 정규화가 왜 필요하냐고 물으면 대답할 거리가 없다. 학생들이 "무엇"부터 묻는 것은 게을러서가 아니라 자연스러운 순서다.</p>
         <p>그러나 나는 이 순서가 학생들의 한계라기보다 우리가 가르치는 순서에서 나온다고 생각한다. 우리는 지식을 완성품으로 건넨다. 이름과 정의를 먼저 주고, 이유는 시간이 남으면 덧붙인다. 그러니 학생들의 질문도 "무엇"에서 시작할 수밖에 없다. 순서를 바꿔 이름보다 문제를 먼저 주면, "왜"가 "무엇"보다 먼저 온다. 정규화라는 말을 꺼내기 전에, 한 학생의 연락처가 다섯 과목의 명단에 따로 적힌 표를 주고 전화번호를 하나 고치게 해 보자. 학생은 한 곳을 고치고 다른 곳을 놓친다. 그때 "이걸 어떻게 막지?"라는 질문이 생기고, 정규화는 그 질문에 대한 답의 이름으로 등장한다. 앞에서 고백한 내 경험이 바로 그랬다. 나는 정규화라는 이름을 알기 전에, 테이블을 왜 나눠야 하는지를 손으로 먼저 알았다. 문제를 먼저 만난 덕분이었다.</p>
-        <p>학습 과학에도 비슷한 이야기가 있다. 설명을 듣기 전에 문제를 먼저 붙잡고 씨름해 본 학생이, 곧바로 설명을 들은 학생보다 뒤에 오는 설명을 더 깊이 이해한다는 연구들이다<sup><a href="#ref-5">[5]</a></sup><sup><a href="#ref-6">[6]</a></sup>. 처음의 씨름이 실패로 끝나더라도 그렇다고 해서, 이를 "생산적 실패"라고 부르기도 한다. 다만 반대쪽의 경고도 분명하다. 초보자에게 안내 없이 탐구만 맡기면 오히려 혼란에 빠져 배우는 것이 적다<sup><a href="#ref-7">[7]</a></sup>. 그래서 답은 둘 사이에 있다. 문제를 먼저 짧게 겪게 하되, 그다음에는 답을 아는 사람이 분명하게 설명하고 이어 주어야 한다. 그리고 "무엇"과 "왜"는 한 번에 끝나지 않는다. 문제를 겪고, 이름을 배우고, 그 이름을 들고 다시 더 깊은 "왜"로 돌아간다. 배움은 나선을 그리며 올라간다.</p>
+        <p>학습 과학에도 비슷한 이야기가 있다. 설명을 듣기 전에 문제를 먼저 붙잡고 씨름해 본 학생이, 설명부터 접한 학생보다 뒤에 오는 설명을 더 깊이 이해한다는 연구들이다<sup><a href="#ref-6">[6]</a></sup><sup><a href="#ref-7">[7]</a></sup>. 처음의 씨름이 실패로 끝나더라도 그렇다고 해서, 이를 "생산적 실패"라고 부르기도 한다. 다만 반대쪽의 경고도 분명하다. 초보자에게 안내 없이 탐구만 맡기면 오히려 혼란에 빠져 배우는 것이 적다<sup><a href="#ref-8">[8]</a></sup>. 그래서 답은 둘 사이에 있다. 문제를 먼저 짧게 겪게 하되, 그다음에는 답을 아는 사람이 분명하게 설명하고 이어 주어야 한다. 그리고 "무엇"과 "왜"는 한 번에 끝나지 않는다. 문제를 겪고, 이름을 배우고, 그 이름을 들고 다시 더 깊은 "왜"로 돌아간다. 배움은 나선을 그리며 올라간다.</p>
         <p>문제를 먼저 겪게 하고, 그 사이를 설명과 질문으로 잇는 일. 그것을 교수 혼자서 매 시간 생생하게 해내기는 어렵다.</p>
 
         <h2>왜 토크쇼이고, 왜 AI인가</h2>
@@ -82,14 +82,14 @@
             <li><strong>지식에 이야기가 생긴다.</strong> "트랜잭션은 ACID 성질을 갖는다"는 문장은 금방 잊히지만, "1970년대 은행 전산실에서 정전이 나면 무슨 일이 생겼을까"로 시작한 대화는 오래 남는다. 사람은 정의보다 사연을 기억한다.</li>
             <li><strong>교수 혼자서는 만들기 어려운 긴장이 생긴다.</strong> 교수가 혼자 묻고 혼자 답하면 각본이 된다. AI는 교수와 다른 말을 할 수 있고, 반대편 입장을 맡을 수 있고, 가끔은 틀린다. 그 틀림조차 수업이 된다.</li>
             <li><strong>학생의 질문이 곧장 수업이 된다.</strong> 교수가 즉석에서 답하기 어려운 곁가지 질문도, 그 자리에서 AI에게 던져 함께 따져 볼 수 있다. 수업의 지도가 학생의 호기심을 따라 넓어진다.</li>
-            <li><strong>AI와 일하는 법을 보여 준다.</strong> 교수가 AI에게 묻고, 대답을 의심하고, 확인하는 모습을 매주 보는 것은 그 자체로 AI 시대의 공부법을 가르치는 일이다. 앞선 에세이 「<a href="coding-education.html">파이썬을 못 짜는 컴퓨터공학 교수</a>」<sup><a href="#ref-8">[8]</a></sup>에서 쓴, AI의 실수를 알아보고 짚어 주는 사람의 몫을 학생들은 눈앞에서 보게 된다.</li>
+            <li><strong>AI와 일하는 법을 보여 준다.</strong> 교수가 AI에게 묻고, 대답을 의심하고, 확인하는 모습을 매주 보는 것은 그 자체로 AI 시대의 공부법을 가르치는 일이다. 앞선 에세이 「<a href="coding-education.html">파이썬을 못 짜는 컴퓨터공학 교수</a>」<sup><a href="#ref-9">[9]</a></sup>에서 쓴, AI의 실수를 알아보고 짚어 주는 사람의 몫을 학생들은 눈앞에서 보게 된다.</li>
             <li><strong>대화가 기록으로 남는다.</strong> 매주 토크쇼의 대화 기록은 그대로 수업 자료가 된다. 다만 바로 공개하지 않고, 한 주가 지나 그 주의 강의까지 끝난 뒤에 정리해 내놓는다. 학생들은 시험을 준비하며 다시 읽고 이유의 흐름을 따라갈 수 있다.</li>
         </ul>
 
         <h2>무엇이 걱정인가</h2>
         <p>장점만큼 분명한 걱정도 있다. 미리 적어 두는 것이 이 수업을 시도할 다른 누군가에게 더 쓸모 있을 것이다.</p>
         <ul>
-            <li><strong>토크쇼도 구경이 될 수 있다.</strong> 이것이 가장 큰 걱정이다. 교수와 AI가 재미있게 대화하는 것을 학생들이 바라보기만 한다면, 그것은 진행자가 둘인 강의일 뿐이다. 학생이 직접 참여하는 수업이 일방적인 강의보다 학습 효과가 크다는 것은 많은 연구가 보여 준다<sup><a href="#ref-9">[9]</a></sup>. 토크쇼가 재미있다는 것과 학생이 생각한다는 것은 다르다. 그래서 아래 설계에서는 학생이 예측하고, 투표하고, 반박하고, 직접 AI에게 묻는 순간을 일부러 끼워 넣었다.</li>
+            <li><strong>토크쇼도 구경이 될 수 있다.</strong> 이것이 가장 큰 걱정이다. 교수와 AI가 재미있게 대화하는 것을 학생들이 바라보기만 한다면, 그것은 진행자가 둘인 강의일 뿐이다. 학생이 직접 참여하는 수업이 일방적인 강의보다 학습 효과가 크다는 것은 많은 연구가 보여 준다<sup><a href="#ref-10">[10]</a></sup>. 토크쇼가 재미있다는 것과 학생이 생각한다는 것은 다르다. 그래서 아래 설계에서는 학생이 예측하고, 투표하고, 반박하고, 직접 AI에게 묻는 순간을 일부러 끼워 넣었다.</li>
             <li><strong>AI는 그럴듯하게 틀린다.</strong> 연도, 인물, 누가 무엇을 처음 만들었는지 같은 역사적 사실을 AI는 자신 있게 틀리기도 한다. 교수가 미리 사실을 확인해 두지 않으면 틀린 이야기가 수업에서 정답처럼 전달된다. 거꾸로, 수업 중에 AI의 틀린 말을 학생과 함께 잡아내는 것은 좋은 교육이 될 수 있다. 다만 그것은 교수가 미리 알고 있을 때의 이야기다.</li>
             <li><strong>AI는 너무 쉽게 동의한다.</strong> 진행자가 이끄는 방향에 AI가 맞장구만 치면 대화에 긴장이 없다. 리허설에서도 Claude는 내가 방향을 틀 때마다 금세 따라왔다. 유연함은 장점이지만, AI가 한 번쯤은 "그래도 중복이 더 근본적인 이유 아닌가요?"라고 버텨 주어야 학생들도 생각을 시작한다. 반대 입장을 맡기는 지시를 미리 정해 두어야 한다.</li>
             <li><strong>AI는 진도를 앞서 나간다.</strong> 모든 것을 한꺼번에 아는 상대는 첫 시간부터 마지막 장의 이야기를 꺼낸다. 진행자가 순서를 쥐고 있지 않으면 수업은 넓고 얕아진다.</li>
@@ -111,7 +111,7 @@
         </ul>
 
         <h3>한 주의 흐름</h3>
-        <p>수업은 일주일에 두 번, 한 번에 75분이다. 첫째 수업은 토크쇼로 이유를 겪는 시간, 둘째 수업은 슬라이드로 지식을 정리하는 강의다. 두 수업 사이에는 학생이 토크쇼에서 적어 온 질문과 강의 슬라이드를 잇는 과제가 있다. 설명을 버리는 것이 아니라 설명의 때를 옮기는 것이다. 문제를 먼저 겪은 학생이 뒤에 오는 설명을 더 깊이 이해한다는 연구<sup><a href="#ref-5">[5]</a></sup>를 한 주의 순서로 옮긴 셈이다.</p>
+        <p>수업은 일주일에 두 번, 한 번에 75분이다. 첫째 수업은 토크쇼로 이유를 겪는 시간, 둘째 수업은 슬라이드로 지식을 정리하는 강의다. 두 수업 사이에는 학생이 토크쇼에서 적어 온 질문과 강의 슬라이드를 잇는 과제가 있다. 설명을 버리는 것이 아니라 설명의 때를 옮기는 것이다. 문제를 먼저 겪은 학생이 뒤에 오는 설명을 더 깊이 이해한다는 연구<sup><a href="#ref-6">[6]</a></sup>를 한 주의 순서로 옮긴 셈이다.</p>
 
         <h3>첫째 수업: 토크쇼 (75분)</h3>
         <div class="table-wrap">
@@ -208,17 +208,21 @@
         <ol class="refs">
             <li id="ref-1">E. F. Codd, <a href="https://doi.org/10.1145/362384.362685" target="_blank">"A Relational Model of Data for Large Shared Data Banks"</a>, <em>Communications of the ACM</em> 13(6), pp. 377–387, 1970.</li>
             <li id="ref-2">Donald D. Chamberlin, Raymond F. Boyce, <a href="https://doi.org/10.1145/800296.811515" target="_blank">"SEQUEL: A Structured English Query Language"</a>, <em>Proceedings of the 1974 ACM SIGFIDET Workshop on Data Description, Access and Control</em>, pp. 249–264, 1974.</li>
-            <li id="ref-3">Theo Haerder, Andreas Reuter, <a href="https://doi.org/10.1145/289.291" target="_blank">"Principles of Transaction-Oriented Database Recovery"</a>, <em>ACM Computing Surveys</em> 15(4), pp. 287–317, 1983.</li>
-            <li id="ref-4">National Research Council, <a href="https://doi.org/10.17226/9853" target="_blank"><em>How People Learn: Brain, Mind, Experience, and School</em></a> (Expanded Edition), National Academies Press, 2000.</li>
-            <li id="ref-5">Daniel L. Schwartz, John D. Bransford, <a href="https://doi.org/10.1207/s1532690xci1604_4" target="_blank">"A Time for Telling"</a>, <em>Cognition and Instruction</em> 16(4), pp. 475–522, 1998.</li>
-            <li id="ref-6">Manu Kapur, <a href="https://doi.org/10.1080/07370000802212669" target="_blank">"Productive Failure"</a>, <em>Cognition and Instruction</em> 26(3), pp. 379–424, 2008.</li>
-            <li id="ref-7">Paul A. Kirschner, John Sweller, Richard E. Clark, <a href="https://doi.org/10.1207/s15326985ep4102_1" target="_blank">"Why Minimal Guidance During Instruction Does Not Work: An Analysis of the Failure of Constructivist, Discovery, Problem-Based, Experiential, and Inquiry-Based Teaching"</a>, <em>Educational Psychologist</em> 41(2), pp. 75–86, 2006.</li>
-            <li id="ref-8">남재창, <a href="coding-education.html">「파이썬을 못 짜는 컴퓨터공학 교수: AI 시대, 코딩 교육에서 컴퓨터공학 교육으로」</a>, 2026년 12월 14일.</li>
-            <li id="ref-9">Scott Freeman et al., <a href="https://doi.org/10.1073/pnas.1319030111" target="_blank">"Active Learning Increases Student Performance in Science, Engineering, and Mathematics"</a>, <em>Proceedings of the National Academy of Sciences</em> 111(23), pp. 8410–8415, 2014.</li>
+            <li id="ref-3">R. Bayer, E. M. McCreight, <a href="https://doi.org/10.1007/BF00288683" target="_blank">"Organization and Maintenance of Large Ordered Indexes"</a>, <em>Acta Informatica</em> 1(3), pp. 173–189, 1972.</li>
+            <li id="ref-4">Theo Haerder, Andreas Reuter, <a href="https://doi.org/10.1145/289.291" target="_blank">"Principles of Transaction-Oriented Database Recovery"</a>, <em>ACM Computing Surveys</em> 15(4), pp. 287–317, 1983.</li>
+            <li id="ref-5">National Research Council, <a href="https://doi.org/10.17226/9853" target="_blank"><em>How People Learn: Brain, Mind, Experience, and School</em></a> (Expanded Edition), National Academies Press, 2000.</li>
+            <li id="ref-6">Daniel L. Schwartz, John D. Bransford, <a href="https://doi.org/10.1207/s1532690xci1604_4" target="_blank">"A Time for Telling"</a>, <em>Cognition and Instruction</em> 16(4), pp. 475–522, 1998.</li>
+            <li id="ref-7">Manu Kapur, <a href="https://doi.org/10.1080/07370000802212669" target="_blank">"Productive Failure"</a>, <em>Cognition and Instruction</em> 26(3), pp. 379–424, 2008.</li>
+            <li id="ref-8">Paul A. Kirschner, John Sweller, Richard E. Clark, <a href="https://doi.org/10.1207/s15326985ep4102_1" target="_blank">"Why Minimal Guidance During Instruction Does Not Work: An Analysis of the Failure of Constructivist, Discovery, Problem-Based, Experiential, and Inquiry-Based Teaching"</a>, <em>Educational Psychologist</em> 41(2), pp. 75–86, 2006.</li>
+            <li id="ref-9">남재창, <a href="coding-education.html">「파이썬을 못 짜는 컴퓨터공학 교수: AI 시대, 코딩 교육에서 컴퓨터공학 교육으로」</a>, 2026년 12월 14일.</li>
+            <li id="ref-10">Scott Freeman et al., <a href="https://doi.org/10.1073/pnas.1319030111" target="_blank">"Active Learning Increases Student Performance in Science, Engineering, and Mathematics"</a>, <em>Proceedings of the National Academy of Sciences</em> 111(23), pp. 8410–8415, 2014.</li>
         </ol>
+
+        <nav class="more-essays" data-current="db-talkshow" data-lang="ko"></nav>
 
         <div class="back"><a href="../index.html#essays">← 홈으로</a></div>
     </article>
+    <script src="essays.js"></script>
     <script src="readtime.js"></script>
 </body>
 

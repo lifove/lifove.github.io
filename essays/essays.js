@@ -16,6 +16,16 @@
  */
 var ESSAYS = [
     {
+        id: 'db-talkshow',
+        date: '2026-12-18',
+        title: {
+            ko: '왜 그것이 생겨났는가: AI와 함께 진행하는 데이터베이스 토크쇼 수업'
+        },
+        files: { ko: 'db-talkshow.html' },
+        summaryKo: '지식이 왜 생겨났는지 묻는 수업. AI를 게스트로 초대해 데이터베이스를 토크쇼처럼 가르치려는 설계와 고민.',
+        summary: 'A course that asks why each piece of knowledge came to be: the design of, and second thoughts about, teaching databases as a talk show with AI as the guest.'
+    },
+    {
         id: 'coding-education',
         date: '2026-12-14',
         title: {
