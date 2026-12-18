@@ -40,3 +40,36 @@ html:not(.lang-ko) .ko-only,
 html.lang-ko .en-only {
     display: none !important;
 }
+
+/* Header logo: the ISEL mark and the name, instead of the template's logo image. */
+header hgroup {
+    background: none;
+    width: auto;
+    height: auto;
+    top: 12px;
+}
+header hgroup h1 a,
+header hgroup h1 a:link,
+header hgroup h1 a:visited,
+header hgroup h1 a:hover {
+    text-indent: 0;
+    width: auto;
+    height: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
+    text-decoration: none;
+}
+header hgroup h1 a img {
+    height: 44px;
+    width: auto;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 2px 3px;
+}
+@media (max-width: 980px) {
+    header hgroup { top: 0; }
+}
