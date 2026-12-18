@@ -73,3 +73,14 @@ header hgroup h1 a img {
 @media (max-width: 980px) {
     header hgroup { top: 0; }
 }
+
+/* Publications: linked paper titles and proceedings names go without the
+   underline (the link colour is enough, and many underlined lines looked busy).
+   The underline comes back on hover. */
+#publications b > a:link, #publications b > a:visited,
+#publications a.venue:link, #publications a.venue:visited {
+    text-decoration: none;
+}
+#publications b > a:hover, #publications a.venue:hover {
+    text-decoration: underline;
+}

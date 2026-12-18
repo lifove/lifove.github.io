@@ -2,6 +2,7 @@
  * Reading time: adds "읽는 데 약 N분" / "N min read" to the .meta line of an essay.
  *
  * Load it at the end of an essay page: <script src="readtime.js"></script>
+ * The home page loads it too, so that essays.js can use window.ReadTime.
  * It counts the body text of <article>, leaving out the title, meta line,
  * references, revision table and the list of other essays.
  * Korean text is counted by characters, English text by words.
@@ -25,6 +26,12 @@
         var words = (rest.match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) || []).length;
         return Math.max(1, Math.round(cjk / KO_CHARS_PER_MIN + words / EN_WORDS_PER_MIN));
     }
+
+    // The home page (essays.js) counts each essay with these same functions,
+    // so its list shows the same minutes as the essay page itself.
+    window.ReadTime = {
+        minutesOf: function (article) { return minutes(bodyText(article)); }
+    };
 
     function run() {
         var article = document.querySelector('article');

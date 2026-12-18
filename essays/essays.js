@@ -91,9 +91,14 @@ var ESSAYS = [
         }
         return '<b>' + esc(e.title.en || e.title.ko) + '</b>';
     }
-    function item(e) {
+    // An empty slot for the reading time, filled in later by fillReadTimes().
+    function readSlot(e, lang) {
+        var file = e.files[lang] || e.files.ko || e.files.en;
+        return '<span class="read-time" data-file="' + esc(file) + '"></span>';
+    }
+    function item(e, withTime) {
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
-            bothTitles(e) + ', ' + fmtEn(e.date) + '. ' + langLinks(e) +
+            bothTitles(e) + ', ' + fmtEn(e.date) + (withTime ? readSlot(e, 'en') : '') + '. ' + langLinks(e) +
             '<br/>' + esc(e.summary) + '</li>';
     }
 
@@ -101,8 +106,36 @@ var ESSAYS = [
     function itemKo(e) {
         var title = e.title.ko || e.title.en;
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
-            '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + '. ' + langLinks(e) +
+            '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + readSlot(e, 'ko') + '. ' + langLinks(e) +
             '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
+    }
+
+    // Reading time on the home page: fetch each essay and count it with
+    // readtime.js (window.ReadTime), so the number matches the essay page.
+    // Opened from disk (file://) the fetch fails and the slot stays empty.
+    var readCache = {};
+    function readMinutes(file) {
+        if (!readCache[file]) {
+            readCache[file] = fetch(base + file)
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                .then(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    var article = doc.querySelector('article');
+                    if (!article || !window.ReadTime) throw new Error('no article');
+                    return window.ReadTime.minutesOf(article);
+                });
+            readCache[file].catch(function () { delete readCache[file]; });
+        }
+        return readCache[file];
+    }
+    function fillReadTimes(el, ko) {
+        if (!window.fetch || !window.DOMParser) return;
+        var slots = el.querySelectorAll('.read-time');
+        Array.prototype.forEach.call(slots, function (slot) {
+            readMinutes(slot.getAttribute('data-file')).then(function (n) {
+                slot.textContent = ' · ' + (ko ? '읽는 데 약 ' + n + '분' : n + ' min read');
+            }, function () {});
+        });
     }
     // The home page puts lang-ko or lang-en on <html> (see index.html and js/lang.js).
     function homeLang() {
@@ -113,10 +146,11 @@ var ESSAYS = [
     function renderHome(el) {
         var ko = homeLang() === 'ko';
         var shown = ESSAYS.slice(0, HOME_LIMIT);
-        var html = '<ul>' + shown.map(ko ? itemKo : item).join('') + '</ul>';
+        var html = '<ul>' + shown.map(function (e) { return ko ? itemKo(e) : item(e, true); }).join('') + '</ul>';
         html += '<p><a href="' + base + 'index.html">' + (ko ? '모든 에세이 보기' : 'All essays') +
             ' (' + ESSAYS.length + ') &rarr;</a></p>';
         el.innerHTML = html;
+        fillReadTimes(el, ko);
     }
 
     // essays/index.html: <div id="essay-archive"></div>, grouped by year.
