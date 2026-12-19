@@ -150,3 +150,19 @@ header nav {
 .slider-wrapper .nivo-caption p {
     line-height: 18px;
 }
+
+/* Home: Hello and Research share the first row as two halves, and
+   Recent Publication spans the full width below, so a longer news
+   list stays short and wide instead of one tall narrow column. */
+@media (min-width: 981px) {
+    .content-wrap section .row .col.half {
+        width: 452px;
+    }
+    .content-wrap section .row .col.half + .col.half {
+        margin-left: 36px;
+    }
+}
+.content-wrap section .row .col.wide {
+    float: none;
+    width: auto;
+}
