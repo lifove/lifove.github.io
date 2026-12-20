@@ -42,7 +42,7 @@ var ESSAYS = [
         date: '2026-12-14',
         title: {
             ko: '다시 쓰는 컴퓨터와 소통하는 국어 이야기: 편지 쓰듯 코딩하던 문과생, 이제 말로 프로그램을 짓다',
-            en: 'Programming as a Language Lesson, Rewritten: A Humanities Student Who Coded Like Writing Letters Now Builds Programs by Talking'
+            en: 'Talking with Computers: A Language Arts Story, Rewritten — A Humanities Student Who Coded Like Writing Letters Now Builds Programs by Talking'
         },
         files: { ko: 'prose-coding.html', en: 'prose-coding-en.html' },
         summaryKo: '편지 쓰듯 코딩하던 문과생이, AI와 대화하며 다시 밤새워 프로그램을 짓게 되기까지. 그리고 말이 곧 실행되는 자연어 컴파일러의 미래.',
