@@ -16,6 +16,17 @@
  */
 var ESSAYS = [
     {
+        id: 'can-ai-be-rigorous',
+        date: '2026-12-22',
+        title: {
+            ko: 'AI는 엄밀해질 수 있는가: 아주 가까이, 그러나 아직 온전히는 아닌',
+            en: 'Can AI Become Rigorous? Very Close, but Not Yet Whole'
+        },
+        files: { ko: 'can-ai-be-rigorous.html', en: 'can-ai-be-rigorous-en.html' },
+        summaryKo: '사고는 형식 언어가 막지 못하는 뜻의 틈에서 난다. 형식의 엄밀함은 검사기에, 뜻은 사람의 결정에 두고, AI에게는 모호함을 알아보고 되묻는 일을 맡긴다.',
+        summary: 'Failures come from the gap in meaning that formal languages cannot close. Put the rigor of form in a checker and meaning in human decisions, and leave to AI the work of noticing ambiguity and asking back.'
+    },
+    {
         id: 'db-talkshow',
         date: '2026-12-18',
         title: {
