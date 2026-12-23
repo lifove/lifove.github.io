@@ -128,6 +128,14 @@ p {
     color: #046416;
 }
 
+/* English essays: a note that the essay was written in Korean and translated. */
+.translation-note {
+    color: #777777;
+    font-size: 15px;
+    font-style: italic;
+    margin: -0.75em 0 1.5em;
+}
+
 sup a:link, sup a:visited {
     text-decoration: none;
     font-size: 0.8em;

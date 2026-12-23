@@ -10,7 +10,7 @@
 (function () {
     var KO_CHARS_PER_MIN = 400;   // Korean, characters without spaces (close to 230 English words, so both versions match)
     var EN_WORDS_PER_MIN = 230;   // English, words
-    var SKIP = 'h1, .meta, .lang, .refs, .more-essays, .back, table.revisions, script, style, noscript';
+    var SKIP = 'h1, .meta, .lang, .translation-note, .refs, .more-essays, .back, table.revisions, script, style, noscript';
 
     function bodyText(article) {
         var copy = article.cloneNode(true);
