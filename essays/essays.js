@@ -118,10 +118,26 @@ var ESSAYS = [
         var file = e.files[lang] || e.files.ko || e.files.en;
         return '<span class="read-time" data-file="' + esc(file) + '"></span>';
     }
+    // Share button after the language links. A click opens the phone's own
+    // share sheet on touch devices, and a small menu of SNS links elsewhere.
+    var SITE = 'https://lifove.github.io/essays/';
+    var SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
+        '<line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>';
+    function shareBtn(e, lang) {
+        var file = e.files[lang] || e.files.ko || e.files.en;
+        var title = e.title[lang] || e.title.ko || e.title.en;
+        var label = lang === 'ko' ? '공유하기' : 'Share';
+        return ' <button type="button" class="essay-share" data-url="' + esc(SITE + file) +
+            '" data-title="' + esc(title) + '" data-lang="' + lang + '" aria-label="' + label +
+            '" title="' + label + '">' + SHARE_ICON + '</button>';
+    }
+
     function item(e, withTime) {
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
             bothTitles(e) + ', ' + fmtEn(e.date) + (withTime ? readSlot(e, 'en') : '') + '. ' + langLinks(e) +
-            '<br/>' + esc(e.summary) + '</li>';
+            shareBtn(e, 'en') + '<br/>' + esc(e.summary) + '</li>';
     }
 
     // Home page in Korean: Korean title and summary, Korean date.
@@ -129,7 +145,97 @@ var ESSAYS = [
         var title = e.title.ko || e.title.en;
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
             '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + readSlot(e, 'ko') + '. ' + langLinks(e) +
-            '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
+            shareBtn(e, 'ko') + '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
+    }
+
+    var SHARE_CSS =
+        '.essay-share{background:none;border:0;padding:0 3px;margin:0;cursor:pointer;color:inherit;opacity:.65;vertical-align:baseline}' +
+        '.essay-share:hover,.essay-share:focus-visible{opacity:1}' +
+        '.essay-share svg{width:1em;height:1em;vertical-align:-0.15em}' +
+        '.share-menu{position:absolute;z-index:1000;min-width:170px;padding:4px 0;background:#fff;border:1px solid #ccc;' +
+        'border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:14px;line-height:1.4}' +
+        '.share-menu a,.share-menu button{display:block;width:100%;box-sizing:border-box;padding:6px 14px;margin:0;' +
+        'background:none;border:0;font:inherit;color:#222;text-align:left;text-decoration:none;cursor:pointer}' +
+        '.share-menu a:hover,.share-menu button:hover,.share-menu a:focus,.share-menu button:focus{background:#f0f0f0}';
+
+    var openMenu = null;
+    function closeMenu() {
+        if (openMenu) { openMenu.parentNode.removeChild(openMenu); openMenu = null; }
+    }
+    function showMenu(btn) {
+        var url = btn.getAttribute('data-url');
+        var title = btn.getAttribute('data-title');
+        var ko = btn.getAttribute('data-lang') === 'ko';
+        var u = encodeURIComponent(url), t = encodeURIComponent(title);
+        var links = [
+            ['X', 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t],
+            ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+            ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u],
+            ['Threads', 'https://www.threads.net/intent/post?text=' + encodeURIComponent(title + ' ' + url)]
+        ];
+        var menu = document.createElement('div');
+        menu.className = 'share-menu';
+        menu.setAttribute('role', 'menu');
+        menu.innerHTML = links.map(function (l) {
+            return '<a role="menuitem" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + l[0] + '</a>';
+        }).join('') + '<button type="button" role="menuitem" class="share-copy">' +
+            (ko ? '링크 복사' : 'Copy link') + '</button>';
+        menu.querySelector('.share-copy').addEventListener('click', function (ev) {
+            var b = ev.currentTarget;
+            var done = function () {
+                b.textContent = ko ? '복사했습니다' : 'Copied';
+                setTimeout(closeMenu, 900);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done, function () { window.prompt('', url); });
+            } else {
+                window.prompt('', url);
+            }
+        });
+        menu.addEventListener('click', function (ev) {
+            if (ev.target.tagName === 'A') setTimeout(closeMenu, 0);
+        });
+        document.body.appendChild(menu);
+        var r = btn.getBoundingClientRect();
+        var left = r.left + window.pageXOffset;
+        var maxLeft = document.documentElement.clientWidth + window.pageXOffset - menu.offsetWidth - 8;
+        menu.style.left = Math.max(8, Math.min(left, maxLeft)) + 'px';
+        menu.style.top = (r.bottom + window.pageYOffset + 4) + 'px';
+        openMenu = menu;
+        var first = menu.querySelector('a');
+        if (first) first.focus();
+    }
+    function setupShare() {
+        var style = document.createElement('style');
+        style.textContent = SHARE_CSS;
+        document.head.appendChild(style);
+        document.addEventListener('click', function (ev) {
+            var btn = ev.target.closest ? ev.target.closest('.essay-share') : null;
+            if (!btn) {
+                if (openMenu && !openMenu.contains(ev.target)) closeMenu();
+                return;
+            }
+            ev.preventDefault();
+            var wasOpenHere = openMenu && openMenu._btn === btn;
+            closeMenu();
+            if (wasOpenHere) return;
+            var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+            if (touch && navigator.share) {
+                navigator.share({ title: btn.getAttribute('data-title'), url: btn.getAttribute('data-url') })
+                    .catch(function () {});
+                return;
+            }
+            showMenu(btn);
+            openMenu._btn = btn;
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && openMenu) {
+                var btn = openMenu._btn;
+                closeMenu();
+                if (btn) btn.focus();
+            }
+        });
+        window.addEventListener('resize', closeMenu);
     }
 
     // Reading time on the home page: fetch each essay and count it with
@@ -210,6 +316,7 @@ var ESSAYS = [
     }
 
     function run() {
+        setupShare();
         var home = document.getElementById('essay-list');
         if (home) {
             renderHome(home);
