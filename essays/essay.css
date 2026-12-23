@@ -55,11 +55,16 @@ header {
     justify-content: space-between;
 }
 
+/* The ISEL mark, as on the home page (css/custom.css). */
 header .logo {
     display: block;
-    background: url(../images/logo.png) no-repeat;
-    height: 31px;
-    width: 130px;
+    background: #ffffff url(../images/isel-logo.png) no-repeat center;
+    background-size: contain;
+    background-origin: content-box;
+    border-radius: 6px;
+    padding: 2px 3px;
+    height: 40px;
+    width: 38px;
     text-indent: -9999em;
     overflow: hidden;
 }
@@ -338,9 +343,8 @@ ul.essay-archive li {
     }
 
     header .logo {
-        width: 100px;
-        background-size: auto 24px;
-        background-position: left center;
+        height: 32px;
+        width: 30px;
     }
 
     header nav a:link, header nav a:visited {

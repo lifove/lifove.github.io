@@ -100,18 +100,13 @@ var ESSAYS = [
     function isNew(e) {
         return (Date.now() - parseDate(e.date).getTime()) / 86400000 < NEW_DAYS;
     }
-    function langLinks(e) {
-        var out = [];
-        if (e.files.ko) out.push('[<a href="' + base + e.files.ko + '">한국어</a>]');
-        if (e.files.en) out.push('[<a href="' + base + e.files.en + '">English</a>]');
-        return out.join(' ');
-    }
-    // English title first with the Korean in parentheses, as on the home page.
-    function bothTitles(e) {
-        if (e.title.en && e.title.ko) {
-            return '<b>' + esc(e.title.en) + '</b> (<b>' + esc(e.title.ko) + '</b>)';
-        }
-        return '<b>' + esc(e.title.en || e.title.ko) + '</b>';
+    // The title in the list's language, linked to the essay in that language
+    // (or to the other language when there is no version in this one).
+    function linkedTitle(e, lang) {
+        var file = e.files[lang] || e.files.ko || e.files.en;
+        var title = e.files[lang] ? (e.title[lang] || e.title.ko || e.title.en) :
+            (e.title.ko || e.title.en);
+        return '<b><a href="' + base + file + '">' + esc(title) + '</a></b>';
     }
     // An empty slot for the reading time, filled in later by fillReadTimes().
     function readSlot(e, lang) {
@@ -136,20 +131,20 @@ var ESSAYS = [
 
     function item(e, withTime) {
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
-            bothTitles(e) + ', ' + fmtEn(e.date) + (withTime ? readSlot(e, 'en') : '') + '. ' + langLinks(e) +
-            shareBtn(e, 'en') + '<br/>' + esc(e.summary) + '</li>';
+            linkedTitle(e, 'en') + ', <span class="essay-when">' + fmtEn(e.date) +
+            (withTime ? readSlot(e, 'en') : '') + '.' + shareBtn(e, 'en') + '</span>' + '<br/>' + esc(e.summary) + '</li>';
     }
 
     // Lists in Korean: Korean title and summary, Korean date.
     function itemKo(e, withTime) {
-        var title = e.title.ko || e.title.en;
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
-            '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + (withTime ? readSlot(e, 'ko') : '') + '. ' + langLinks(e) +
-            shareBtn(e, 'ko') + '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
+            linkedTitle(e, 'ko') + ', <span class="essay-when">' + fmtKo(e.date) +
+            (withTime ? readSlot(e, 'ko') : '') + '.' + shareBtn(e, 'ko') + '</span>' + '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
     }
 
     var SHARE_CSS =
         '.essay-share{background:none;border:0;padding:0 4px;margin:0;cursor:pointer;color:inherit;font:inherit;opacity:.8;vertical-align:baseline}' +
+        '.essay-when{white-space:nowrap}' +
         '.essay-share:hover,.essay-share:focus-visible{opacity:1}' +
         '.essay-share svg{width:1.25em;height:1.25em;vertical-align:-0.25em}' +
         '.meta .essay-share{padding:0;color:#555}' +
