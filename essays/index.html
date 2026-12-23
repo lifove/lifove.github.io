@@ -8,6 +8,26 @@
     <meta name="description" content="Essays by Jaechang Nam on programming, AI, and education.">
     <meta name="author" content="Jaechang Nam">
     <link rel="canonical" href="https://lifove.github.io/essays/">
+    <script>
+    /* Language, as on the home page: ?lang=ko|en, then the saved choice, then the browser's first language. */
+    (function () {
+        var l = (location.search.match(/[?&]lang=(ko|en)\b/) || [])[1];
+        if (!l) { try { l = localStorage.getItem('lang'); } catch (e) {} }
+        if (l !== 'ko' && l !== 'en') {
+            var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            l = /^ko\b/i.test(n) ? 'ko' : 'en';
+        }
+        document.documentElement.className += ' lang-' + l;
+        document.documentElement.lang = l;
+    })();
+    </script>
+    <style>
+        /* Without JavaScript, English shows. */
+        html:not(.lang-ko) .ko-only,
+        html.lang-ko .en-only {
+            display: none !important;
+        }
+    </style>
     <link rel="stylesheet" href="essay.css">
 </head>
 
@@ -18,21 +38,23 @@
             <nav>
                 <a href="../index.html">Home</a>
                 <a href="index.html">Essays</a>
+                <a id="lang-toggle" href="javascript:;" title="Language"><span class="en-only">한국어</span><span class="ko-only">English</span></a>
             </nav>
         </header>
     </div>
 
     <article>
-        <h1>Essays</h1>
-        <div class="meta">Jaechang Nam · Essays on programming, AI, and education, written in Korean and English.</div>
+        <h1><span class="en-only">Essays</span><span class="ko-only">에세이</span></h1>
+        <div class="meta"><span class="en-only">Jaechang Nam · Essays on programming, AI, and education, written in Korean and English.</span><span class="ko-only">남재창 · 프로그래밍, AI, 교육에 대해 한국어와 영어로 쓴 에세이.</span></div>
 
         <div id="essay-archive">
             <noscript><p>This list needs JavaScript. The essays are also listed on the <a href="../index.html#essays">home page</a>.</p></noscript>
         </div>
 
-        <div class="back"><a href="../index.html">← Home</a></div>
+        <div class="back"><a href="../index.html"><span class="en-only">← Home</span><span class="ko-only">← 홈으로</span></a></div>
     </article>
 
+    <script src="../js/lang.js"></script>
     <script src="essays.js"></script>
 </body>
 

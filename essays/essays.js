@@ -140,18 +140,20 @@ var ESSAYS = [
             shareBtn(e, 'en') + '<br/>' + esc(e.summary) + '</li>';
     }
 
-    // Home page in Korean: Korean title and summary, Korean date.
-    function itemKo(e) {
+    // Lists in Korean: Korean title and summary, Korean date.
+    function itemKo(e, withTime) {
         var title = e.title.ko || e.title.en;
         return '<li>' + (isNew(e) ? '<mark><strong>New</strong></mark> ' : '') +
-            '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + readSlot(e, 'ko') + '. ' + langLinks(e) +
+            '<b>' + esc(title) + '</b>, ' + fmtKo(e.date) + (withTime ? readSlot(e, 'ko') : '') + '. ' + langLinks(e) +
             shareBtn(e, 'ko') + '<br/>' + esc(e.summaryKo || e.summary) + '</li>';
     }
 
     var SHARE_CSS =
-        '.essay-share{background:none;border:0;padding:0 3px;margin:0;cursor:pointer;color:inherit;opacity:.65;vertical-align:baseline}' +
+        '.essay-share{background:none;border:0;padding:0 4px;margin:0;cursor:pointer;color:inherit;font:inherit;opacity:.8;vertical-align:baseline}' +
         '.essay-share:hover,.essay-share:focus-visible{opacity:1}' +
-        '.essay-share svg{width:1em;height:1em;vertical-align:-0.15em}' +
+        '.essay-share svg{width:1.25em;height:1.25em;vertical-align:-0.25em}' +
+        '.meta .essay-share{padding:0;color:#555}' +
+        '.meta .essay-share span{margin-left:4px}' +
         '.share-menu{position:absolute;z-index:1000;min-width:170px;padding:4px 0;background:#fff;border:1px solid #ccc;' +
         'border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:14px;line-height:1.4}' +
         '.share-menu a,.share-menu button{display:block;width:100%;box-sizing:border-box;padding:6px 14px;margin:0;' +
@@ -265,7 +267,8 @@ var ESSAYS = [
             }, function () {});
         });
     }
-    // The home page puts lang-ko or lang-en on <html> (see index.html and js/lang.js).
+    // The home page and essays/index.html put lang-ko or lang-en on <html>
+    // (see the <head> script there and js/lang.js).
     function homeLang() {
         return /(^|\s)lang-ko(\s|$)/.test(document.documentElement.className) ? 'ko' : 'en';
     }
@@ -274,15 +277,17 @@ var ESSAYS = [
     function renderHome(el) {
         var ko = homeLang() === 'ko';
         var shown = ESSAYS.slice(0, HOME_LIMIT);
-        var html = '<ul>' + shown.map(function (e) { return ko ? itemKo(e) : item(e, true); }).join('') + '</ul>';
+        var html = '<ul>' + shown.map(function (e) { return ko ? itemKo(e, true) : item(e, true); }).join('') + '</ul>';
         html += '<p><a href="' + base + 'index.html">' + (ko ? '모든 에세이 보기' : 'All essays') +
             ' (' + ESSAYS.length + ') &rarr;</a></p>';
         el.innerHTML = html;
         fillReadTimes(el, ko);
     }
 
-    // essays/index.html: <div id="essay-archive"></div>, grouped by year.
+    // essays/index.html: <div id="essay-archive"></div>, grouped by year,
+    // in the language on <html> like the home page.
     function renderArchive(el) {
+        var ko = homeLang() === 'ko';
         var html = '', year = null;
         ESSAYS.forEach(function (e) {
             var y = e.date.slice(0, 4);
@@ -291,7 +296,7 @@ var ESSAYS = [
                 html += '<h2>' + y + '</h2><ul class="essay-archive">';
                 year = y;
             }
-            html += item(e);
+            html += ko ? itemKo(e) : item(e);
         });
         if (year !== null) html += '</ul>';
         el.innerHTML = html;
@@ -315,15 +320,38 @@ var ESSAYS = [
         el.innerHTML = html;
     }
 
+    // Essay pages: a share button at the end of the .meta line, for an essay
+    // in ESSAYS (found by this page's file name). Added after readtime.js
+    // has put the reading time there, so the button comes last.
+    function addPageShare() {
+        var meta = document.querySelector('article .meta');
+        if (!meta || meta.querySelector('.essay-share')) return;
+        var file = location.pathname.split('/').pop();
+        for (var i = 0; i < ESSAYS.length; i++) {
+            var e = ESSAYS[i];
+            var lang = e.files.ko === file ? 'ko' : e.files.en === file ? 'en' : null;
+            if (!lang) continue;
+            var span = document.createElement('span');
+            span.innerHTML = ' · ' + shareBtn(e, lang).replace('</svg>',
+                '</svg><span>' + (lang === 'ko' ? '공유' : 'Share') + '</span>');
+            meta.appendChild(span);
+            return;
+        }
+    }
+
     function run() {
         setupShare();
+        setTimeout(addPageShare, 0);
         var home = document.getElementById('essay-list');
         if (home) {
             renderHome(home);
             document.addEventListener('langchange', function () { renderHome(home); });
         }
         var archive = document.getElementById('essay-archive');
-        if (archive) renderArchive(archive);
+        if (archive) {
+            renderArchive(archive);
+            document.addEventListener('langchange', function () { renderArchive(archive); });
+        }
         var mores = document.querySelectorAll('.more-essays');
         for (var i = 0; i < mores.length; i++) renderMore(mores[i]);
     }
