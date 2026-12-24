@@ -5,6 +5,7 @@
  *  - the home page (index.html#essays) shows the latest few,
  *  - essays/index.html shows them all, grouped by year,
  *  - each essay page shows a few other essays at the bottom.
+ * Also add the essay's pages to /sitemap.xml, so search engines find them.
  *
  * Fields:
  *  id       file name without .html and without -en (e.g. 'prose-coding')

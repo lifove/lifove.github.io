@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages for search engines. When an essay is added to essays/essays.js, add its pages here too. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://lifove.github.io/</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/can-ai-be-rigorous.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/can-ai-be-rigorous-en.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/db-talkshow.html</loc><lastmod>2026-12-18</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/db-talkshow-en.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/coding-education.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/coding-education-en.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/prose-coding.html</loc><lastmod>2026-12-18</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/prose-coding-en.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/natural-language-compiler.html</loc><lastmod>2026-12-24</lastmod></url>
+    <url><loc>https://lifove.github.io/essays/natural-language-compiler-en.html</loc><lastmod>2026-12-24</lastmod></url>
+</urlset>
