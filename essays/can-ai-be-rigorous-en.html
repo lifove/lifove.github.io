@@ -26,7 +26,7 @@
 
     <article>
         <h1>Can AI Become Rigorous? Very Close, but Not Yet Whole</h1>
-        <div class="meta">December 22, 2026 · Jaechang Nam</div>
+        <div class="meta">December 22, 2026 (revised December 24) · Jaechang Nam</div>
         <div class="lang"><a href="can-ai-be-rigorous.html">한국어</a> | <strong>English</strong></div>
         <p class="translation-note">I wrote this essay in Korean, my native language, and translated it into English with Claude.</p>
 
@@ -71,9 +71,9 @@
         <p>The idea beneath these studies is the same. People neither write the code nor read it. Instead, they decide the meaning. When the AI asks where things are ambiguous and a person answers, the meaning of the source is fixed. The record of those questions and answers becomes a source that keeps both what was decided and why. Determinism comes not from freezing the translator but from human decisions.</p>
 
         <h2>What Remains for AI to the End</h2>
-        <p>Once the work is divided this way, what the AI itself must do well narrows down to one thing. <strong>Noticing what is ambiguous.</strong></p>
+        <p>Once the work is divided this way, what the AI itself must do well narrows down to one thing. <strong>Noticing what is ambiguous, and choosing which of it to ask about.</strong></p>
         <p>No checker can verify this. A checker checks what is there. A question that was never asked leaves nothing to check. If the AI fails to notice an ambiguity, no question arises, and the person never even gets the chance to decide. What happened when <code>&lt;=</code> ran without a word in a formal language now happens in the AI's silence.</p>
-        <p>The effect of asking back is clear. ClarifyGPT first judges whether a requirement is ambiguous and, if so, asks questions before generating code. In an experiment where people answered the questions themselves, the rate at which GPT-4 produced correct code on the first attempt rose from 71% to 81%<sup><a href="#ref-20">[20]</a></sup>. But when the ability of LLMs to recognize ambiguous requests and ask back on their own is measured separately, the results show it is not yet good enough for practical use. Tricks such as prompting step-by-step reasoning or showing examples helped little<sup><a href="#ref-21">[21]</a></sup>. One analysis argues that today's training and evaluation reward plausible guessing over admitting what a model does not know or asking for clarification<sup><a href="#ref-22">[22]</a></sup>. Even so, I believe this ability will improve. For AI to draw closer to rigor means, in the end, for this ability to grow.</p>
+        <p>The effect of asking back is clear. ClarifyGPT first judges whether a requirement is ambiguous and, if so, asks questions before generating code. In an experiment where people answered the questions themselves, the rate at which GPT-4 produced correct code on the first attempt rose from 71% to 81%<sup><a href="#ref-20">[20]</a></sup>. But when the ability of LLMs to recognize ambiguous requests and ask back on their own is measured separately, the results show it is not yet good enough for practical use. Tricks such as prompting step-by-step reasoning or showing examples helped little<sup><a href="#ref-21">[21]</a></sup>. One analysis argues that today's training and evaluation reward plausible guessing over admitting what a model does not know or asking for clarification<sup><a href="#ref-22">[22]</a></sup>. What, then, if we change what earns the points? Researchers at Carnegie Mellon removed part of the information from GitHub issues and had a coding agent ask questions before it began implementing. They first measured which missing information made failure more likely, and error information, implementation details, and the execution environment weighed heavily. Asking more questions did not keep raising the success rate either. Past a certain point it leveled off or even fell, and only the burden on the person answering grew. The researchers turned this analysis directly into rewards. They gave points for not asking again what was already written, for not asking generic questions that fit any issue, for asking what the user can answer, and for asking for the information that decides success. A small model with eight billion parameters, trained this way, resolved issues as well as GPT-5 while asking 41% fewer questions<sup><a href="#ref-23">[23]</a></sup>. One limit remains: the one answering was not a real person but GPT-5, which knew the full original issue. Still, the direction is clear. Knowing what to ask is itself an ability that can be learned. That is why I believe this ability will improve. For AI to draw closer to rigor means, in the end, for this ability to grow.</p>
         <p>There is one more trap. If the AI also produces the tests and the specifications, the one who verifies and the one being verified become the same AI. Unless people approve those criteria, rigor falls into circular reasoning. That is why <strong>human decisions are not an added procedure but the anchor that holds the whole structure in place.</strong></p>
         <p>Finally, an assumption that neither the person nor the AI senses as ambiguous never becomes a question at all. What fills that gap is not technique. <strong>It is the insight of a person with context and experience, who asks, "For whom, and for what, does this system exist?"</strong></p>
 
@@ -117,8 +117,17 @@
             <li id="ref-20">Fangwen Mu et al., <a href="https://doi.org/10.1145/3660810" target="_blank">"ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification"</a>, <em>Proceedings of the ACM on Software Engineering</em> 1 (FSE 2024), 2024.</li>
             <li id="ref-21">Tong Zhang et al., <a href="https://doi.org/10.18653/v1/2024.acl-long.578" target="_blank">"CLAMBER: A Benchmark of Identifying and Clarifying Ambiguous Information Needs in Large Language Models"</a>, <em>ACL 2024</em>, pp. 10746–10766, 2024.</li>
             <li id="ref-22">Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang, <a href="https://arxiv.org/abs/2509.04664" target="_blank">"Why Language Models Hallucinate"</a>, arXiv:2509.04664, 2025.</li>
+            <li id="ref-23">Sanidhya Vijayvargiya, Vijay Viswanathan, Graham Neubig, <a href="https://arxiv.org/abs/2604.14624" target="_blank">"Asking What Matters: Reward-Driven Clarification for Software Engineering Tasks"</a>, <em>ICML 2026</em>, 2026.</li>
         </ol>
         <p class="afterword">Bible quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+
+        <h2>Revision History</h2>
+        <table class="revisions">
+            <tr><th>Date</th><th>Changes</th></tr>
+            <tr><td>December 22, 2026</td><td>First published.</td></tr>
+            <tr><td>December 24, 2026</td><td>Added Shem Magnezi's affiliation (senior staff engineer at Lemonade) to the introduction, and a note that the essay was written in Korean and translated into English with Claude.</td></tr>
+            <tr><td>December 24, 2026</td><td>In "What Remains for AI to the End," added a study that taught a model what to ask through reinforcement learning<sup><a href="#ref-23">[23]</a></sup>, and widened what AI must do well to "noticing what is ambiguous, and choosing which of it to ask about."</td></tr>
+        </table>
 
         <nav class="more-essays" data-current="can-ai-be-rigorous" data-lang="en"></nav>
 

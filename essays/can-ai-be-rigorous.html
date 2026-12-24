@@ -26,7 +26,7 @@
 
     <article>
         <h1>AI는 엄밀해질 수 있는가: 아주 가까이, 그러나 아직 온전히는 아닌</h1>
-        <div class="meta">2026년 12월 22일 · Jaechang Nam</div>
+        <div class="meta">2026년 12월 22일 (12월 24일 수정) · Jaechang Nam</div>
         <div class="lang"><strong>한국어</strong> | <a href="can-ai-be-rigorous-en.html">English</a></div>
 
         <h2>들어가며: 한 통의 메일</h2>
@@ -70,9 +70,9 @@
         <p>이 연구들에 깔린 생각은 같다. 사람은 코드를 쓰지 않고, 읽지도 않는다. 대신 뜻을 결정한다. 모호한 곳에서 AI가 묻고 사람이 답하면, 소스의 뜻이 하나로 정해진다. 그 질문과 답의 기록은 무엇을 결정했는지와 왜 그렇게 결정했는지를 함께 담은 소스가 된다. 결정성은 번역기를 얼려서 얻는 것이 아니라, 사람의 결정에서 나온다.</p>
 
         <h2>AI에게 끝까지 남는 일</h2>
-        <p>이렇게 나누고 나면, AI 자체가 잘해야 하는 일은 하나로 좁혀진다. <strong>무엇이 모호한지 알아보는 일이다.</strong></p>
+        <p>이렇게 나누고 나면, AI 자체가 잘해야 하는 일은 하나로 좁혀진다. <strong>무엇이 모호한지 알아보고, 그 가운데 무엇을 물을지 고르는 일이다.</strong></p>
         <p>이 일은 검사기로 확인할 수 없다. 검사기는 있는 것을 검사한다. 빠진 질문은 검사할 대상이 없다. AI가 모호함을 알아채지 못하면 질문이 생기지 않고, 사람은 결정할 기회조차 얻지 못한다. 형식 언어에서 <code>&lt;=</code>가 아무 말 없이 실행되던 일이, 이번에는 AI의 침묵 속에서 일어난다.</p>
-        <p>되묻기의 효과는 분명하다. ClarifyGPT는 요구사항이 모호한지 먼저 판단하고, 모호하면 질문을 던진 뒤 코드를 생성한다. 사람이 직접 답한 실험에서 GPT-4가 첫 시도에 맞는 코드를 내는 비율이 71%에서 81%로 올랐다<sup><a href="#ref-20">[20]</a></sup>. 그러나 LLM이 모호한 질문을 스스로 알아보고 되묻는 능력을 따로 재 보면, 아직 실제로 쓰기에는 부족하다는 결과가 나온다. 단계적으로 생각하게 하거나 예시를 보여 주는 요령도 별 도움이 되지 않았다<sup><a href="#ref-21">[21]</a></sup>. 지금의 훈련과 평가 방식이 모르는 것을 모른다고 하거나 되묻기보다, 그럴듯하게 짐작하는 쪽에 점수를 준다는 분석도 있다<sup><a href="#ref-22">[22]</a></sup>. 그래도 나는 이 능력이 나아질 것이라고 본다. AI가 엄밀함에 가까워진다는 것은, 결국 이 능력이 자란다는 뜻이기 때문이다.</p>
+        <p>되묻기의 효과는 분명하다. ClarifyGPT는 요구사항이 모호한지 먼저 판단하고, 모호하면 질문을 던진 뒤 코드를 생성한다. 사람이 직접 답한 실험에서 GPT-4가 첫 시도에 맞는 코드를 내는 비율이 71%에서 81%로 올랐다<sup><a href="#ref-20">[20]</a></sup>. 그러나 LLM이 모호한 질문을 스스로 알아보고 되묻는 능력을 따로 재 보면, 아직 실제로 쓰기에는 부족하다는 결과가 나온다. 단계적으로 생각하게 하거나 예시를 보여 주는 요령도 별 도움이 되지 않았다<sup><a href="#ref-21">[21]</a></sup>. 지금의 훈련과 평가 방식이 모르는 것을 모른다고 하거나 되묻기보다, 그럴듯하게 짐작하는 쪽에 점수를 준다는 분석도 있다<sup><a href="#ref-22">[22]</a></sup>. 그렇다면 점수 주는 방식을 바꾸면 어떨까. 카네기멜런대 연구진은 GitHub 이슈에서 정보 일부를 지운 뒤, 코딩 에이전트가 구현을 시작하기 전에 묻게 했다. 먼저 어떤 정보가 빠졌을 때 실패가 커지는지 재 보니, 오류 정보와 구현 세부와 실행 환경이 크게 작용했다. 질문을 늘린다고 성공률이 계속 오르지도 않았다. 어느 수준을 넘으면 제자리이거나 오히려 떨어졌고, 답하는 사람의 짐만 늘었다. 연구진은 이 분석을 그대로 보상으로 삼았다. 이미 적힌 것을 다시 묻지 않는지, 어디에나 붙는 뻔한 질문이 아닌지, 사용자가 답할 수 있는지, 성공을 좌우하는 정보를 묻는지에 점수를 주었다. 그렇게 훈련한 80억 매개변수의 작은 모델이 GPT-5만큼 이슈를 해결하면서, 질문은 41% 적게 던졌다<sup><a href="#ref-23">[23]</a></sup>. 답하는 쪽이 실제 사람이 아니라 원래 이슈를 다 아는 GPT-5였다는 한계는 있다. 그래도 방향은 분명하다. 무엇을 물어야 하는지도 배울 수 있는 능력이다. 그래서 나는 이 능력이 나아질 것이라고 본다. AI가 엄밀함에 가까워진다는 것은, 결국 이 능력이 자란다는 뜻이기 때문이다.</p>
         <p>함정이 하나 더 있다. 테스트와 명세까지 AI가 만든다면, 검증하는 쪽과 검증받는 쪽이 같은 AI가 된다. 사람이 그 기준을 승인하지 않으면 엄밀함은 순환 논리에 빠진다. 그래서 <strong>사람의 결정은 덧붙이는 절차가 아니라 이 구조 전체를 붙잡아 두는 닻이다.</strong></p>
         <p>끝으로, 사람도 AI도 모호하다고 느끼지 못한 가정은 끝내 질문이 되지 않는다. 그 틈을 메우는 것은 기술이 아니다. <strong>"이 시스템은 누구를 위해, 무엇을 위해 존재하는가"를 묻는, 맥락과 경험을 지닌 사람의 통찰이다.</strong></p>
 
@@ -117,7 +117,16 @@
             <li id="ref-20">Fangwen Mu et al., <a href="https://doi.org/10.1145/3660810" target="_blank">"ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification"</a>, <em>Proceedings of the ACM on Software Engineering</em> 1 (FSE 2024), 2024.</li>
             <li id="ref-21">Tong Zhang et al., <a href="https://doi.org/10.18653/v1/2024.acl-long.578" target="_blank">"CLAMBER: A Benchmark of Identifying and Clarifying Ambiguous Information Needs in Large Language Models"</a>, <em>ACL 2024</em>, pp. 10746–10766, 2024.</li>
             <li id="ref-22">Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang, <a href="https://arxiv.org/abs/2509.04664" target="_blank">"Why Language Models Hallucinate"</a>, arXiv:2509.04664, 2025.</li>
+            <li id="ref-23">Sanidhya Vijayvargiya, Vijay Viswanathan, Graham Neubig, <a href="https://arxiv.org/abs/2604.14624" target="_blank">"Asking What Matters: Reward-Driven Clarification for Software Engineering Tasks"</a>, <em>ICML 2026</em>, 2026.</li>
         </ol>
+
+        <h2>수정 이력</h2>
+        <table class="revisions">
+            <tr><th>날짜</th><th>고친 내용</th></tr>
+            <tr><td>2026년 12월 22일</td><td>처음 공개.</td></tr>
+            <tr><td>2026년 12월 24일</td><td>「들어가며」에 셈 마그네지의 소속(Lemonade 수석 엔지니어)을 더함.</td></tr>
+            <tr><td>2026년 12월 24일</td><td>「AI에게 끝까지 남는 일」에 무엇을 물을지 강화학습으로 가르친 연구<sup><a href="#ref-23">[23]</a></sup>를 더하고, AI가 잘해야 할 일을 "무엇이 모호한지 알아보고, 그 가운데 무엇을 물을지 고르는 일"로 넓힘.</td></tr>
+        </table>
 
         <nav class="more-essays" data-current="can-ai-be-rigorous" data-lang="ko"></nav>
 

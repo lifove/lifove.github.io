@@ -366,3 +366,8 @@ ul.essay-archive li {
 strong, b {
     font-weight: 700;
 }
+
+/* Revision history at the end of an essay. */
+table.revisions td:first-child {
+    white-space: nowrap;
+}
