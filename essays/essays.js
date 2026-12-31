@@ -17,6 +17,17 @@
  */
 var ESSAYS = [
     {
+        id: 'why-not-change-the-world',
+        date: '2026-12-31',
+        title: {
+            ko: '프랑켄슈타인을 두려워하는 대신: 공학자가 AI의 미래를 믿는 이유',
+            en: 'Instead of Fearing Frankenstein: Why an Engineer Believes in the Future of AI'
+        },
+        files: { ko: 'why-not-change-the-world.html', en: 'why-not-change-the-world-en.html' },
+        summaryKo: '전기가 처음 왔을 때처럼 AI 앞의 막연한 두려움도 걷힐 것이다. 우리가 경계할 것은 기술이 아니라 그것을 악용하는 사람이고, 공학 교육의 몫은 그 손이 이웃을 향하게 하는 일이다.',
+        summary: 'Like the early fear of electricity, the vague fear of AI will lift. What we must guard against is not the technology but the people who misuse it, and the task of engineering education is to turn those hands toward the neighbor.'
+    },
+    {
         id: 'can-ai-be-rigorous',
         date: '2026-12-22',
         title: {
